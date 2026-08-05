@@ -1,0 +1,14 @@
+node_modules/
+
+# Build scratch — packages/*/dist is intentionally committed (bundled packer),
+# so we only ignore top-level build output and incremental build info.
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# tsc -b project-reference output (typecheck-only; the runnable artifact is
+# packages/*/dist, produced separately by tsup and committed).
+packages/*/tsc-out/
+
+# Local Claude Code session state (settings, transcripts) — never published.
+.claude
