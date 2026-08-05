@@ -6,6 +6,9 @@
   "bin": {
     "akashic-docs-packer": "./dist/akashic-docs-packer.cjs"
   },
+  "engines": {
+    "node": ">=20"
+  },
   "files": [
     "dist"
   ],
