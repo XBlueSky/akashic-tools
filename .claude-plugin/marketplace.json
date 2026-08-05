@@ -1,0 +1,19 @@
+{
+  "name": "akashic-tools",
+  "owner": {
+    "name": "XBlueSky"
+  },
+  "metadata": {
+    "description": "akashic docs kit — publish & consume internal C++ library docs on the Akashic Record platform"
+  },
+  "plugins": [
+    {
+      "name": "akashic",
+      "source": "./plugins/akashic"
+    },
+    {
+      "name": "akashic-docs",
+      "source": "./plugins/akashic-docs"
+    }
+  ]
+}
