@@ -1,0 +1,61 @@
+# akashic-tools
+
+The akashic docs kit: a Claude Code plugin marketplace for publishing and
+consuming internal C++ library documentation on the [Akashic
+Record](https://github.com/XBlueSky/akashic-record) platform.
+
+This repository ships two plugins from a single marketplace:
+
+| Plugin | Role | What it gives you |
+| --- | --- | --- |
+| [`akashic`](./plugins/akashic) | Consumer | Query Akashic Record's docs and knowledge graph from Claude Code via MCP. |
+| [`akashic-docs`](./plugins/akashic-docs) | Publisher | Author and publish a repo's C++ library docs to Akashic Record (`.akashic/docs.toml` scaffolding, CI publish commands). Depends on `akashic`, which auto-installs alongside it. |
+
+Plugin dependencies (`akashic-docs` → `akashic`) require **Claude Code
+>= 2.1.110**.
+
+## Quick install
+
+Add the marketplace once, then enable either or both plugins:
+
+```
+/plugin marketplace add XBlueSky/akashic-tools
+/plugin install akashic@akashic-tools
+/plugin install akashic-docs@akashic-tools
+```
+
+Installing `akashic-docs` alone also pulls in `akashic` automatically
+(same-marketplace dependency).
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json   marketplace manifest (lists both plugins)
+plugins/akashic/                  consumer plugin (MCP client)
+plugins/akashic-docs/             publisher plugin (commands + docs.toml scaffolding)
+packages/                         TS workspace — the docs "packer" CLI/library
+```
+
+## Environment variables
+
+| Variable | Used by | Default | Notes |
+| --- | --- | --- | --- |
+| `AKASHIC_MCP_URL` | `akashic` plugin's `.mcp.json` | `http://localhost:8080/mcp` | HTTP MCP endpoint for Akashic Record. OAuth is handled automatically by Claude Code — no manual token needed here. |
+| `AKASHIC_URL` | packer `publish` / `check --remote` (also `--base-url`) | — | Base URL of the Akashic Record instance to publish docs to. |
+| `AKASHIC_DOCS_TOKEN` | packer `publish` / `check --remote` | — | Bearer token sent as `Authorization: Bearer $AKASHIC_DOCS_TOKEN` when publishing. |
+
+## Status
+
+The kit is complete: marketplace + both plugin skeletons, the `akashic`
+plugin's MCP config (OAuth-backed HTTP connection, `using-akashic` skill),
+the `akashic-docs` plugin's commands (`/docs-init` scaffolding,
+`/docs-check` fix loop, `docs-authoring` skill), and the
+`@xbluesky/akashic-docs-packer` CLI (`check`/`pack`/`publish`, `--remote`
+platform validation) all land and are wired to the environment variables
+above. CI runs typecheck/test/build, `plugin validate`, and a
+contract-sync gate (vendored schemas/fixtures drift + ajv parity) on every
+push/PR.
+
+## License
+
+MIT
