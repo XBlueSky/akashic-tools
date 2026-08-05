@@ -1,0 +1,17 @@
+{
+  "name": "akashic",
+  "version": "0.1.0",
+  "description": "Consumer plugin for the Akashic Record platform — query internal C++ library docs and knowledge graph via MCP",
+  "author": {
+    "name": "XBlueSky"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/XBlueSky/akashic-tools",
+  "keywords": [
+    "akashic-record",
+    "documentation",
+    "knowledge-graph",
+    "mcp",
+    "cpp"
+  ]
+}
