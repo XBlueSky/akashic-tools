@@ -1,0 +1,18 @@
+{
+  "name": "akashic-docs",
+  "version": "0.1.0",
+  "description": "Publisher plugin for the Akashic Record platform — author and publish internal C++ library docs. Requires Claude Code >= 2.1.110 for plugin dependency auto-install.",
+  "author": {
+    "name": "XBlueSky"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/XBlueSky/akashic-tools",
+  "keywords": [
+    "akashic-record",
+    "documentation",
+    "publishing",
+    "mcp",
+    "cpp"
+  ],
+  "dependencies": ["akashic"]
+}
