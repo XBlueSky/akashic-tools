@@ -2,6 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 import { loadDocsToml } from "./config.ts";
+import { hasParitySection, runParity } from "./parity.ts";
 import type { Finding } from "./types.ts";
 import { parseVersionHeader } from "./version.ts";
 import { walkDocs } from "./walk.ts";
@@ -83,6 +84,14 @@ export function check(repoRoot: string): Finding[] {
       detail: `${excludeGlobs.length} exclude glob(s) configured; ${excludedCount} of ${allFiles.length} file(s) under docs_root would be excluded`,
       severity: "info",
     });
+
+    // Opt-in: a repo with a [check.parity] section gets the docs↔API
+    // identifier parity scan on every check run; repos without one see no
+    // parity findings at all (use the standalone `parity` command to get a
+    // parity_not_configured hint).
+    if (hasParitySection(config)) {
+      findings.push(...runParity(repoRoot, config));
+    }
   }
 
   return findings;

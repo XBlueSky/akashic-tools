@@ -5,6 +5,7 @@ import path from "node:path";
 
 import { check } from "./check.ts";
 import { pack } from "./pack.ts";
+import { parity } from "./parity.ts";
 import {
   RemoteIngestError,
   publish as remotePublish,
@@ -28,12 +29,18 @@ function printFindingsHuman(findings: Finding[]): void {
 
 function usage(): string {
   return [
-    "usage: akashic-docs-packer <check|pack|publish> [options]",
+    "usage: akashic-docs-packer <check|parity|pack|publish> [options]",
     "",
     "  check [repoRoot] [--json] [--remote] [--base-url <url>]",
     "      Cheap local contract check. --remote additionally packs and POSTs",
     "      to <baseUrl>/api/v1/ingest/validate for authoritative findings",
     "      (needs --base-url or $AKASHIC_URL, and $AKASHIC_DOCS_TOKEN).",
+    "      Runs the parity scan too when [check.parity] is configured.",
+    "  parity [repoRoot] [--json]",
+    "      Docs↔API identifier parity scan alone, driven by the",
+    "      [check.parity] section of .akashic/docs.toml (api_globs, ignore,",
+    "      min_length). Documented identifiers missing from the API surface",
+    "      are reported as warn findings.",
     "  pack <repoRoot> --out <path>",
     "      Writes a byte-exact corpus.tar.gz.",
     "  publish [repoRoot] [--out <path>] [--base-url <url>] [--json]",
@@ -154,6 +161,18 @@ async function runCheck(args: string[]): Promise<number> {
   return allFindings.some((f) => f.severity === "error") ? 1 : 0;
 }
 
+function runParityCommand(args: string[]): number {
+  const { positional, flags } = parseFlags(args);
+  const repoRoot = positional[0] ?? process.cwd();
+  const findings = parity(repoRoot);
+  if (flags.get("json")) {
+    console.log(JSON.stringify(findings, null, 2));
+  } else {
+    printFindingsHuman(findings);
+  }
+  return findings.some((f) => f.severity === "error") ? 1 : 0;
+}
+
 async function runPack(args: string[]): Promise<number> {
   const { positional, flags } = parseFlags(args);
   const out = flags.get("out");
@@ -216,6 +235,8 @@ async function main(): Promise<number> {
   switch (command) {
     case "check":
       return runCheck(rest);
+    case "parity":
+      return runParityCommand(rest);
     case "pack":
       return runPack(rest);
     case "publish":

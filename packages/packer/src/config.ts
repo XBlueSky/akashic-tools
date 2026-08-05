@@ -46,6 +46,11 @@ export interface DocsToml {
   languages: string[];
   name: string | null;
   corpus: DocsTomlCorpusSection;
+  /** Unmodeled-by-the-platform `[check]` section, passed through by the
+   * schema's tolerance for unknown fields. `[check.parity]` is consumed
+   * locally by `parity.ts` — packer-only, not part of the platform
+   * contract. */
+  check?: unknown;
 }
 
 export interface LoadDocsTomlResult {
