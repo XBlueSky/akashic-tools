@@ -52,7 +52,11 @@ gives a false sense of safety.
    never transliterated or translated, even in a `zh-TW` page whose prose
    is otherwise in Traditional Chinese. A reader searching for a symbol
    name must find it verbatim regardless of which language page they land
-   on. *(Convention only — not automated.)*
+   on. *(Partially backed: in a repo whose `docs.toml` has a
+   `[check.parity]` section, `/docs-check` warns when a backtick
+   identifier appears in no `api_globs` file — which catches translated,
+   misspelled, or drifted identifiers. Prose-level translation of a name
+   outside backticks is still a review judgment call.)*
 4. **Dialect: GFM + GitHub alerts + mermaid + footnotes.** Write in GitHub
    Flavored Markdown. Use GitHub alert syntax for callouts (`> [!NOTE]`,
    `> [!WARNING]`, `> [!TIP]`, etc.) rather than ad hoc bold-text callouts.
@@ -62,8 +66,9 @@ gives a false sense of safety.
    non-GFM markdown extension — the platform's parser targets this exact
    dialect. *(Convention only — not automated.)*
 5. **Tables must be machine-readable for parity.** A table is not just
-   rendered for humans — repo-specific parity checks (see
-   `test_akashic_docs_parity.py`, scaffolded by `/docs-init`) and the
+   rendered for humans — parity tooling (the packer's `[check.parity]`
+   identifier scan run by `/docs-check`, plus any repo-specific coverage
+   test like the optional `test_akashic_docs_parity.py`) and the
    platform's own tooling parse table rows mechanically. Keep one row = one
    fact, avoid merged cells and multi-line cell content, and keep a
    column's meaning stable for every row in the table. A table that needs a

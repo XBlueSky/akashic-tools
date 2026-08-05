@@ -3222,8 +3222,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path6) {
-      let input = path6;
+    function removeDotSegments(path7) {
+      let input = path7;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3475,8 +3475,8 @@ var require_schemes = __commonJS({
         wsComponent.secure = void 0;
       }
       if (wsComponent.resourceName) {
-        const [path6, query] = wsComponent.resourceName.split("?");
-        wsComponent.path = path6 && path6 !== "/" ? path6 : void 0;
+        const [path7, query] = wsComponent.resourceName.split("?");
+        wsComponent.path = path7 && path7 !== "/" ? path7 : void 0;
         wsComponent.query = query;
         wsComponent.resourceName = void 0;
       }
@@ -7967,8 +7967,8 @@ var require_utils2 = __commonJS({
       }
       return output;
     };
-    exports2.basename = (path6, { windows } = {}) => {
-      const segs = path6.split(windows ? /[\\/]/ : "/");
+    exports2.basename = (path7, { windows } = {}) => {
+      const segs = path7.split(windows ? /[\\/]/ : "/");
       const last = segs[segs.length - 1];
       if (last === "") {
         return segs[segs.length - 2];
@@ -9331,9 +9331,9 @@ var require_picomatch = __commonJS({
     var utils = require_utils2();
     var constants = require_constants();
     var isObject = (val) => val && typeof val === "object" && !Array.isArray(val);
-    var picomatch2 = (glob, options, returnState = false) => {
+    var picomatch3 = (glob, options, returnState = false) => {
       if (Array.isArray(glob)) {
-        const fns = glob.map((input) => picomatch2(input, options, returnState));
+        const fns = glob.map((input) => picomatch3(input, options, returnState));
         const arrayMatcher = (str) => {
           for (const isMatch of fns) {
             const state2 = isMatch(str);
@@ -9349,16 +9349,16 @@ var require_picomatch = __commonJS({
       }
       const opts = options || {};
       const posix = opts.windows;
-      const regex = isState ? picomatch2.compileRe(glob, options) : picomatch2.makeRe(glob, options, false, true);
+      const regex = isState ? picomatch3.compileRe(glob, options) : picomatch3.makeRe(glob, options, false, true);
       const state = regex.state;
       delete regex.state;
       let isIgnored = () => false;
       if (opts.ignore) {
         const ignoreOpts = { ...options, ignore: null, onMatch: null, onResult: null };
-        isIgnored = picomatch2(opts.ignore, ignoreOpts, returnState);
+        isIgnored = picomatch3(opts.ignore, ignoreOpts, returnState);
       }
       const matcher = (input, returnObject = false) => {
-        const { isMatch, match, output } = picomatch2.test(input, regex, options, { glob, posix });
+        const { isMatch, match, output } = picomatch3.test(input, regex, options, { glob, posix });
         const result = { glob, state, regex, posix, input, output, match, isMatch };
         if (typeof opts.onResult === "function") {
           opts.onResult(result);
@@ -9384,7 +9384,7 @@ var require_picomatch = __commonJS({
       }
       return matcher;
     };
-    picomatch2.test = (input, regex, options, { glob, posix } = {}) => {
+    picomatch3.test = (input, regex, options, { glob, posix } = {}) => {
       if (typeof input !== "string") {
         throw new TypeError("Expected input to be a string");
       }
@@ -9401,24 +9401,24 @@ var require_picomatch = __commonJS({
       }
       if (match === false || opts.capture === true) {
         if (opts.matchBase === true || opts.basename === true) {
-          match = picomatch2.matchBase(input, regex, options, posix);
+          match = picomatch3.matchBase(input, regex, options, posix);
         } else {
           match = regex.exec(output);
         }
       }
       return { isMatch: Boolean(match), match, output };
     };
-    picomatch2.matchBase = (input, glob, options, posix = options && options.windows) => {
-      const regex = glob instanceof RegExp ? glob : picomatch2.makeRe(glob, options);
+    picomatch3.matchBase = (input, glob, options, posix = options && options.windows) => {
+      const regex = glob instanceof RegExp ? glob : picomatch3.makeRe(glob, options);
       return regex.test(utils.basename(input, { windows: posix }));
     };
-    picomatch2.isMatch = (str, patterns, options) => picomatch2(patterns, options)(str);
-    picomatch2.parse = (pattern, options) => {
-      if (Array.isArray(pattern)) return pattern.map((p2) => picomatch2.parse(p2, options));
+    picomatch3.isMatch = (str, patterns, options) => picomatch3(patterns, options)(str);
+    picomatch3.parse = (pattern, options) => {
+      if (Array.isArray(pattern)) return pattern.map((p2) => picomatch3.parse(p2, options));
       return parse2(pattern, { ...options, fastpaths: false });
     };
-    picomatch2.scan = (input, options) => scan(input, options);
-    picomatch2.compileRe = (state, options, returnOutput = false, returnState = false) => {
+    picomatch3.scan = (input, options) => scan(input, options);
+    picomatch3.compileRe = (state, options, returnOutput = false, returnState = false) => {
       if (returnOutput === true) {
         return state.output;
       }
@@ -9429,13 +9429,13 @@ var require_picomatch = __commonJS({
       if (state && state.negated === true) {
         source = `^(?!${source}).*$`;
       }
-      const regex = picomatch2.toRegex(source, options);
+      const regex = picomatch3.toRegex(source, options);
       if (returnState === true) {
         regex.state = state;
       }
       return regex;
     };
-    picomatch2.makeRe = (input, options = {}, returnOutput = false, returnState = false) => {
+    picomatch3.makeRe = (input, options = {}, returnOutput = false, returnState = false) => {
       if (!input || typeof input !== "string") {
         throw new TypeError("Expected a non-empty string");
       }
@@ -9446,9 +9446,9 @@ var require_picomatch = __commonJS({
       if (!parsed.output) {
         parsed = parse2(input, options);
       }
-      return picomatch2.compileRe(parsed, options, returnOutput, returnState);
+      return picomatch3.compileRe(parsed, options, returnOutput, returnState);
     };
-    picomatch2.toRegex = (source, options) => {
+    picomatch3.toRegex = (source, options) => {
       try {
         const opts = options || {};
         return new RegExp(source, opts.flags || (opts.nocase ? "i" : ""));
@@ -9457,8 +9457,8 @@ var require_picomatch = __commonJS({
         return /$^/;
       }
     };
-    picomatch2.constants = constants;
-    module2.exports = picomatch2;
+    picomatch3.constants = constants;
+    module2.exports = picomatch3;
   }
 });
 
@@ -9468,25 +9468,25 @@ var require_picomatch2 = __commonJS({
     "use strict";
     var pico = require_picomatch();
     var utils = require_utils2();
-    function picomatch2(glob, options, returnState = false) {
+    function picomatch3(glob, options, returnState = false) {
       if (options && (options.windows === null || options.windows === void 0)) {
         options = { ...options, windows: utils.isWindows() };
       }
       return pico(glob, options, returnState);
     }
-    Object.assign(picomatch2, pico);
-    module2.exports = picomatch2;
+    Object.assign(picomatch3, pico);
+    module2.exports = picomatch3;
   }
 });
 
 // src/cli.ts
-var import_node_fs12 = require("fs");
+var import_node_fs13 = require("fs");
 var import_node_os2 = require("os");
-var import_node_path14 = __toESM(require("path"), 1);
+var import_node_path15 = __toESM(require("path"), 1);
 
 // src/check.ts
-var import_node_fs3 = require("fs");
-var import_node_path3 = __toESM(require("path"), 1);
+var import_node_fs4 = require("fs");
+var import_node_path4 = __toESM(require("path"), 1);
 
 // src/config.ts
 var import_node_fs = require("fs");
@@ -10308,31 +10308,10 @@ function loadDocsToml(repoRoot) {
   return { config, findings: [] };
 }
 
-// src/version.ts
-var VERSION_DEFINE_RE = /#define\s+\w+_VERSION_(MAJOR|MINOR|PATCH)\s+(\d+)/g;
-function parseVersionHeader(text) {
-  let major = null;
-  let minor = null;
-  let patch = null;
-  for (const match of text.matchAll(VERSION_DEFINE_RE)) {
-    const value = Number(match[2]);
-    switch (match[1]) {
-      case "MAJOR":
-        major = value;
-        break;
-      case "MINOR":
-        minor = value;
-        break;
-      case "PATCH":
-        patch = value;
-        break;
-    }
-  }
-  if (major === null || minor === null || patch === null) {
-    return null;
-  }
-  return [major, minor, patch];
-}
+// src/parity.ts
+var import_node_fs3 = require("fs");
+var import_node_path3 = __toESM(require("path"), 1);
+var import_picomatch2 = __toESM(require_picomatch2(), 1);
 
 // src/walk.ts
 var import_node_fs2 = require("fs");
@@ -10367,9 +10346,263 @@ function walkDocs(repoRoot, docsRoot, excludeGlobs) {
   return results;
 }
 
+// src/parity.ts
+var DEFAULT_MIN_LENGTH = 3;
+var SKIP_DIRS = /* @__PURE__ */ new Set([".git", "node_modules"]);
+function configFinding(rule, detail, severity) {
+  return { rule, file: ".akashic/docs.toml", line: null, detail, severity };
+}
+function isStringArray(value) {
+  return Array.isArray(value) && value.every((v2) => typeof v2 === "string");
+}
+function loadParityConfig(config) {
+  const checkSection = config.check;
+  if (typeof checkSection !== "object" || checkSection === null) {
+    return { parity: null, finding: null };
+  }
+  const raw = checkSection.parity;
+  if (raw === void 0) {
+    return { parity: null, finding: null };
+  }
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) {
+    return {
+      parity: null,
+      finding: configFinding(
+        "parity_config_invalid",
+        "[check.parity] must be a table",
+        "error"
+      )
+    };
+  }
+  const section = raw;
+  if (!isStringArray(section.api_globs) || section.api_globs.length === 0) {
+    return {
+      parity: null,
+      finding: configFinding(
+        "parity_config_invalid",
+        "[check.parity].api_globs must be a non-empty array of repo-root-relative globs",
+        "error"
+      )
+    };
+  }
+  if (section.ignore !== void 0 && !isStringArray(section.ignore)) {
+    return {
+      parity: null,
+      finding: configFinding(
+        "parity_config_invalid",
+        "[check.parity].ignore must be an array of strings",
+        "error"
+      )
+    };
+  }
+  if (section.min_length !== void 0 && (typeof section.min_length !== "number" || !Number.isInteger(section.min_length) || section.min_length < 1)) {
+    return {
+      parity: null,
+      finding: configFinding(
+        "parity_config_invalid",
+        "[check.parity].min_length must be a positive integer",
+        "error"
+      )
+    };
+  }
+  return {
+    parity: {
+      apiGlobs: section.api_globs,
+      ignore: new Set(section.ignore ?? []),
+      minLength: section.min_length ?? DEFAULT_MIN_LENGTH
+    },
+    finding: null
+  };
+}
+function hasParitySection(config) {
+  const checkSection = config.check;
+  return typeof checkSection === "object" && checkSection !== null && checkSection.parity !== void 0;
+}
+function collectApiFiles(repoRoot, globs) {
+  const matched = /* @__PURE__ */ new Set();
+  for (const glob of globs) {
+    const { base } = import_picomatch2.default.scan(glob);
+    const isMatch = (0, import_picomatch2.default)(glob);
+    const baseAbs = import_node_path3.default.join(repoRoot, base);
+    if (!(0, import_node_fs3.existsSync)(baseAbs)) {
+      continue;
+    }
+    if ((0, import_node_fs3.statSync)(baseAbs).isFile()) {
+      if (isMatch(base)) {
+        matched.add(base);
+      }
+      continue;
+    }
+    const walk = (relDir) => {
+      const absDir = import_node_path3.default.join(repoRoot, relDir);
+      for (const entry of (0, import_node_fs3.readdirSync)(absDir, { withFileTypes: true })) {
+        const relPath = `${relDir}/${entry.name}`;
+        if (entry.isDirectory()) {
+          if (!SKIP_DIRS.has(entry.name)) {
+            walk(relPath);
+          }
+        } else if (entry.isFile() && isMatch(relPath)) {
+          matched.add(relPath);
+        }
+      }
+    };
+    walk(base);
+  }
+  return [...matched].sort();
+}
+var TOKEN_RE = /[A-Za-z_][A-Za-z0-9_]*/g;
+function collectApiTokens(repoRoot, files) {
+  const tokens = /* @__PURE__ */ new Set();
+  for (const file of files) {
+    let content;
+    try {
+      content = (0, import_node_fs3.readFileSync)(import_node_path3.default.join(repoRoot, file), "utf8");
+    } catch {
+      continue;
+    }
+    for (const match of content.matchAll(TOKEN_RE)) {
+      tokens.add(match[0]);
+    }
+  }
+  return tokens;
+}
+var SEGMENT_RE = /^[A-Za-z_][A-Za-z0-9_]*$/;
+function normalizeIdentifier(span) {
+  let s3 = span.trim();
+  if (s3.endsWith("()")) {
+    s3 = s3.slice(0, -2);
+  }
+  if (s3.length === 0) {
+    return null;
+  }
+  const segments = [];
+  for (const segment of s3.split("::")) {
+    const bare = segment.startsWith("~") ? segment.slice(1) : segment;
+    if (!SEGMENT_RE.test(bare)) {
+      return null;
+    }
+    segments.push(bare);
+  }
+  return { name: s3, segments };
+}
+var FENCE_RE = /^\s*(```|~~~)/;
+var INLINE_CODE_RE = /`([^`]+)`/g;
+function runParity(repoRoot, config) {
+  const { parity: parityConfig, finding: configError } = loadParityConfig(config);
+  if (configError) {
+    return [configError];
+  }
+  if (!parityConfig) {
+    return [];
+  }
+  const apiFiles = collectApiFiles(repoRoot, parityConfig.apiGlobs);
+  if (apiFiles.length === 0) {
+    return [
+      configFinding(
+        "parity_api_files_empty",
+        `[check.parity].api_globs matched no files (${parityConfig.apiGlobs.join(", ")})`,
+        "warn"
+      )
+    ];
+  }
+  const apiTokens = collectApiTokens(repoRoot, apiFiles);
+  const findings = [];
+  const pages = walkDocs(repoRoot, config.docs_root, config.corpus.exclude).filter(
+    (f2) => f2.isMarkdown
+  );
+  for (const page of pages) {
+    const reported = /* @__PURE__ */ new Set();
+    const lines = (0, import_node_fs3.readFileSync)(page.absPath, "utf8").split("\n");
+    let inFence = false;
+    for (let i = 0; i < lines.length; i++) {
+      if (FENCE_RE.test(lines[i])) {
+        inFence = !inFence;
+        continue;
+      }
+      if (inFence) {
+        continue;
+      }
+      for (const match of lines[i].matchAll(INLINE_CODE_RE)) {
+        const span = match[1].trim();
+        const ident = normalizeIdentifier(span);
+        if (!ident || ident.name.length < parityConfig.minLength || parityConfig.ignore.has(span) || parityConfig.ignore.has(ident.name) || reported.has(ident.name)) {
+          continue;
+        }
+        const unmatched = ident.segments.find((segment) => !apiTokens.has(segment));
+        if (unmatched === void 0) {
+          continue;
+        }
+        reported.add(ident.name);
+        findings.push({
+          rule: "parity_unknown_identifier",
+          file: page.artifactPath,
+          line: i + 1,
+          detail: `\`${ident.name}\` not found in any api_globs file` + (ident.segments.length > 1 ? ` (segment "${unmatched}" unmatched)` : "") + " \u2014 documented API drift, or add it to [check.parity].ignore",
+          severity: "warn"
+        });
+      }
+    }
+  }
+  return findings;
+}
+function parity(repoRoot) {
+  const { config, findings } = loadDocsToml(repoRoot);
+  if (!config) {
+    return findings;
+  }
+  if (!hasParitySection(config)) {
+    return [
+      configFinding(
+        "parity_not_configured",
+        "no [check.parity] section in .akashic/docs.toml \u2014 add one with api_globs to enable the docs\u2194API parity check",
+        "info"
+      )
+    ];
+  }
+  const docsRootAbs = import_node_path3.default.join(repoRoot, config.docs_root);
+  if (!(0, import_node_fs3.existsSync)(docsRootAbs) || !(0, import_node_fs3.statSync)(docsRootAbs).isDirectory()) {
+    return [
+      {
+        rule: "docs_root_missing",
+        file: config.docs_root,
+        line: null,
+        detail: `docs_root "${config.docs_root}" does not exist or is not a directory`,
+        severity: "error"
+      }
+    ];
+  }
+  return runParity(repoRoot, config);
+}
+
+// src/version.ts
+var VERSION_DEFINE_RE = /#define\s+\w+_VERSION_(MAJOR|MINOR|PATCH)\s+(\d+)/g;
+function parseVersionHeader(text) {
+  let major = null;
+  let minor = null;
+  let patch = null;
+  for (const match of text.matchAll(VERSION_DEFINE_RE)) {
+    const value = Number(match[2]);
+    switch (match[1]) {
+      case "MAJOR":
+        major = value;
+        break;
+      case "MINOR":
+        minor = value;
+        break;
+      case "PATCH":
+        patch = value;
+        break;
+    }
+  }
+  if (major === null || minor === null || patch === null) {
+    return null;
+  }
+  return [major, minor, patch];
+}
+
 // src/check.ts
 function isDirectory(absPath) {
-  return (0, import_node_fs3.existsSync)(absPath) && (0, import_node_fs3.statSync)(absPath).isDirectory();
+  return (0, import_node_fs4.existsSync)(absPath) && (0, import_node_fs4.statSync)(absPath).isDirectory();
 }
 function check(repoRoot) {
   const findings = [];
@@ -10378,7 +10611,7 @@ function check(repoRoot) {
   if (!config) {
     return findings;
   }
-  const docsRootAbs = import_node_path3.default.join(repoRoot, config.docs_root);
+  const docsRootAbs = import_node_path4.default.join(repoRoot, config.docs_root);
   const docsRootExists = isDirectory(docsRootAbs);
   if (!docsRootExists) {
     findings.push({
@@ -10389,8 +10622,8 @@ function check(repoRoot) {
       severity: "error"
     });
   }
-  const versionHeaderAbs = import_node_path3.default.join(repoRoot, config.version_header);
-  if (!(0, import_node_fs3.existsSync)(versionHeaderAbs)) {
+  const versionHeaderAbs = import_node_path4.default.join(repoRoot, config.version_header);
+  if (!(0, import_node_fs4.existsSync)(versionHeaderAbs)) {
     findings.push({
       rule: "version_header_missing",
       file: config.version_header,
@@ -10399,7 +10632,7 @@ function check(repoRoot) {
       severity: "error"
     });
   } else {
-    const text = (0, import_node_fs3.readFileSync)(versionHeaderAbs, "utf8");
+    const text = (0, import_node_fs4.readFileSync)(versionHeaderAbs, "utf8");
     if (parseVersionHeader(text) === null) {
       findings.push({
         rule: "version_header_unparseable",
@@ -10410,8 +10643,8 @@ function check(repoRoot) {
       });
     }
   }
-  const indexAbs = import_node_path3.default.join(repoRoot, config.index);
-  if (!(0, import_node_fs3.existsSync)(indexAbs)) {
+  const indexAbs = import_node_path4.default.join(repoRoot, config.index);
+  if (!(0, import_node_fs4.existsSync)(indexAbs)) {
     findings.push({
       rule: "index_missing",
       file: config.index,
@@ -10432,15 +10665,18 @@ function check(repoRoot) {
       detail: `${excludeGlobs.length} exclude glob(s) configured; ${excludedCount} of ${allFiles.length} file(s) under docs_root would be excluded`,
       severity: "info"
     });
+    if (hasParitySection(config)) {
+      findings.push(...runParity(repoRoot, config));
+    }
   }
   return findings;
 }
 
 // src/pack.ts
 var import_node_child_process = require("child_process");
-var import_node_fs10 = require("fs");
+var import_node_fs11 = require("fs");
 var import_node_os = require("os");
-var import_node_path13 = __toESM(require("path"), 1);
+var import_node_path14 = __toESM(require("path"), 1);
 
 // ../../node_modules/tar/dist/esm/index.min.js
 var import_events = __toESM(require("events"), 1);
@@ -10448,35 +10684,35 @@ var import_fs = __toESM(require("fs"), 1);
 var import_node_events = require("events");
 var import_node_stream = __toESM(require("stream"), 1);
 var import_node_string_decoder = require("string_decoder");
-var import_node_path4 = __toESM(require("path"), 1);
-var import_node_fs4 = __toESM(require("fs"), 1);
+var import_node_path5 = __toESM(require("path"), 1);
+var import_node_fs5 = __toESM(require("fs"), 1);
 var import_path = require("path");
 var import_events2 = require("events");
 var import_assert = __toESM(require("assert"), 1);
 var import_buffer = require("buffer");
 var Ps = __toESM(require("zlib"), 1);
 var import_zlib = __toESM(require("zlib"), 1);
-var import_node_path5 = require("path");
 var import_node_path6 = require("path");
+var import_node_path7 = require("path");
 var import_fs2 = __toESM(require("fs"), 1);
 var import_fs3 = __toESM(require("fs"), 1);
 var import_path2 = __toESM(require("path"), 1);
-var import_node_path7 = require("path");
+var import_node_path8 = require("path");
 var import_path3 = __toESM(require("path"), 1);
-var import_node_fs5 = __toESM(require("fs"), 1);
+var import_node_fs6 = __toESM(require("fs"), 1);
 var import_node_assert = __toESM(require("assert"), 1);
 var import_node_crypto = require("crypto");
-var import_node_fs6 = __toESM(require("fs"), 1);
-var import_node_path8 = __toESM(require("path"), 1);
-var import_fs4 = __toESM(require("fs"), 1);
 var import_node_fs7 = __toESM(require("fs"), 1);
 var import_node_path9 = __toESM(require("path"), 1);
+var import_fs4 = __toESM(require("fs"), 1);
 var import_node_fs8 = __toESM(require("fs"), 1);
-var import_promises = __toESM(require("fs/promises"), 1);
 var import_node_path10 = __toESM(require("path"), 1);
-var import_node_path11 = require("path");
 var import_node_fs9 = __toESM(require("fs"), 1);
-var import_node_path12 = __toESM(require("path"), 1);
+var import_promises = __toESM(require("fs/promises"), 1);
+var import_node_path11 = __toESM(require("path"), 1);
+var import_node_path12 = require("path");
+var import_node_fs10 = __toESM(require("fs"), 1);
+var import_node_path13 = __toESM(require("path"), 1);
 var zr = Object.defineProperty;
 var Ur = (s3, t) => {
   for (var e in t) zr(s3, e, { get: t[e], enumerable: true });
@@ -11370,12 +11606,12 @@ var F = class {
   }
 };
 var un = (s3, t) => {
-  let i = s3, r = "", n, o = import_node_path5.posix.parse(s3).root || ".";
+  let i = s3, r = "", n, o = import_node_path6.posix.parse(s3).root || ".";
   if (Buffer.byteLength(i) < 100) n = [i, r, false];
   else {
-    r = import_node_path5.posix.dirname(i), i = import_node_path5.posix.basename(i);
+    r = import_node_path6.posix.dirname(i), i = import_node_path6.posix.basename(i);
     do
-      Buffer.byteLength(i) <= 100 && Buffer.byteLength(r) <= t ? n = [i, r, false] : Buffer.byteLength(i) > 100 && Buffer.byteLength(r) <= t ? n = [i.slice(0, 99), r, true] : (i = import_node_path5.posix.join(import_node_path5.posix.basename(r), i), r = import_node_path5.posix.dirname(r));
+      Buffer.byteLength(i) <= 100 && Buffer.byteLength(r) <= t ? n = [i, r, false] : Buffer.byteLength(i) > 100 && Buffer.byteLength(r) <= t ? n = [i.slice(0, 99), r, true] : (i = import_node_path6.posix.join(import_node_path6.posix.basename(r), i), r = import_node_path6.posix.dirname(r));
     while (r !== o && n === void 0);
     n || (n = [s3.slice(0, 99), "", true]);
   }
@@ -11421,7 +11657,7 @@ var ft = class s {
     if (t === "") return Buffer.allocUnsafe(0);
     let e = Buffer.byteLength(t), i = 512 * Math.ceil(1 + e / 512), r = Buffer.allocUnsafe(i);
     for (let n = 0; n < 512; n++) r[n] = 0;
-    new F({ path: ("PaxHeader/" + (0, import_node_path6.basename)(this.path ?? "")).slice(0, 99), mode: this.mode || 420, uid: this.uid, gid: this.gid, size: e, mtime: this.mtime, type: this.global ? "GlobalExtendedHeader" : "ExtendedHeader", linkpath: "", uname: this.uname || "", gname: this.gname || "", devmaj: 0, devmin: 0, atime: this.atime, ctime: this.ctime }).encode(r), r.write(t, 512, e, "utf8");
+    new F({ path: ("PaxHeader/" + (0, import_node_path7.basename)(this.path ?? "")).slice(0, 99), mode: this.mode || 420, uid: this.uid, gid: this.gid, size: e, mtime: this.mtime, type: this.global ? "GlobalExtendedHeader" : "ExtendedHeader", linkpath: "", uname: this.uname || "", gname: this.gname || "", devmaj: 0, devmin: 0, atime: this.atime, ctime: this.ctime }).encode(r), r.write(t, 512, e, "utf8");
     for (let n = e + 512; n < r.length; n++) r[n] = 0;
     return r;
   }
@@ -11846,15 +12082,15 @@ var Qi = (s3, t) => {
 var Mn = (s3) => {
   let t = new rt(s3), e = s3.file, i;
   try {
-    i = import_node_fs4.default.openSync(e, "r");
-    let r = import_node_fs4.default.fstatSync(i), n = s3.maxReadSize || 16 * 1024 * 1024;
+    i = import_node_fs5.default.openSync(e, "r");
+    let r = import_node_fs5.default.fstatSync(i), n = s3.maxReadSize || 16 * 1024 * 1024;
     if (r.size < n) {
-      let o = Buffer.allocUnsafe(r.size), h = import_node_fs4.default.readSync(i, o, 0, r.size, 0);
+      let o = Buffer.allocUnsafe(r.size), h = import_node_fs5.default.readSync(i, o, 0, r.size, 0);
       t.end(h === o.byteLength ? o : o.subarray(0, h));
     } else {
       let o = 0, h = Buffer.allocUnsafe(n);
       for (; o < r.size; ) {
-        let a = import_node_fs4.default.readSync(i, h, 0, n, o);
+        let a = import_node_fs5.default.readSync(i, h, 0, n, o);
         if (a === 0) break;
         o += a, t.write(h.subarray(0, a));
       }
@@ -11862,7 +12098,7 @@ var Mn = (s3) => {
     }
   } finally {
     if (typeof i == "number") try {
-      import_node_fs4.default.closeSync(i);
+      import_node_fs5.default.closeSync(i);
     } catch {
     }
   }
@@ -11870,7 +12106,7 @@ var Mn = (s3) => {
 var Bn = (s3, t) => {
   let e = new rt(s3), i = s3.maxReadSize || 16 * 1024 * 1024, r = s3.file;
   return new Promise((o, h) => {
-    e.on("error", h), e.on("end", o), import_node_fs4.default.stat(r, (a, l) => {
+    e.on("error", h), e.on("end", o), import_node_fs5.default.stat(r, (a, l) => {
       if (a) h(a);
       else {
         let c = new _t(r, { readSize: i, size: l.size });
@@ -11883,7 +12119,7 @@ var Ct = K(Mn, Bn, (s3) => new rt(s3), (s3) => new rt(s3), (s3, t) => {
   t?.length && Qi(s3, t), s3.noResume || vn(s3);
 });
 var Ji = (s3, t, e) => (s3 &= 4095, e && (s3 = (s3 | 384) & -19), t && (s3 & 256 && (s3 |= 64), s3 & 32 && (s3 |= 8), s3 & 4 && (s3 |= 1)), s3);
-var { isAbsolute: zn, parse: qs } = import_node_path7.win32;
+var { isAbsolute: zn, parse: qs } = import_node_path8.win32;
 var ce = (s3) => {
   let t = "", e = qs(s3);
   for (; zn(s3) || e.root; ) {
@@ -12592,11 +12828,11 @@ var $n = (s3, t) => {
 };
 var fr = (s3, t) => {
   t.forEach((e) => {
-    e.charAt(0) === "@" ? Ct({ file: import_node_path4.default.resolve(s3.cwd, e.slice(1)), sync: true, noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
+    e.charAt(0) === "@" ? Ct({ file: import_node_path5.default.resolve(s3.cwd, e.slice(1)), sync: true, noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
   }), s3.end();
 };
 var dr = async (s3, t) => {
-  for (let e of t) e.charAt(0) === "@" ? await Ct({ file: import_node_path4.default.resolve(String(s3.cwd), e.slice(1)), noResume: true, onReadEntry: (i) => {
+  for (let e of t) e.charAt(0) === "@" ? await Ct({ file: import_node_path5.default.resolve(String(s3.cwd), e.slice(1)), noResume: true, onReadEntry: (i) => {
     s3.add(i);
   } }) : s3.add(e);
   s3.end();
@@ -12623,29 +12859,29 @@ var ur = !Er && typeof mr == "number" ? mr | Sr | wr | yr : null;
 var us = ur !== null ? () => ur : jn ? (s3) => s3 < to ? eo : "w" : () => "w";
 var ps = (s3, t, e) => {
   try {
-    return import_node_fs7.default.lchownSync(s3, t, e);
+    return import_node_fs8.default.lchownSync(s3, t, e);
   } catch (i) {
     if (i?.code !== "ENOENT") throw i;
   }
 };
 var Ei = (s3, t, e, i) => {
-  import_node_fs7.default.lchown(s3, t, e, (r) => {
+  import_node_fs8.default.lchown(s3, t, e, (r) => {
     i(r && r?.code !== "ENOENT" ? r : null);
   });
 };
 var io = (s3, t, e, i, r) => {
-  if (t.isDirectory()) Es(import_node_path9.default.resolve(s3, t.name), e, i, (n) => {
+  if (t.isDirectory()) Es(import_node_path10.default.resolve(s3, t.name), e, i, (n) => {
     if (n) return r(n);
-    let o = import_node_path9.default.resolve(s3, t.name);
+    let o = import_node_path10.default.resolve(s3, t.name);
     Ei(o, e, i, r);
   });
   else {
-    let n = import_node_path9.default.resolve(s3, t.name);
+    let n = import_node_path10.default.resolve(s3, t.name);
     Ei(n, e, i, r);
   }
 };
 var Es = (s3, t, e, i) => {
-  import_node_fs7.default.readdir(s3, { withFileTypes: true }, (r, n) => {
+  import_node_fs8.default.readdir(s3, { withFileTypes: true }, (r, n) => {
     if (r) {
       if (r.code === "ENOENT") return i();
       if (r.code !== "ENOTDIR" && r.code !== "ENOTSUP") return i(r);
@@ -12661,12 +12897,12 @@ var Es = (s3, t, e, i) => {
   });
 };
 var so = (s3, t, e, i) => {
-  t.isDirectory() && ws(import_node_path9.default.resolve(s3, t.name), e, i), ps(import_node_path9.default.resolve(s3, t.name), e, i);
+  t.isDirectory() && ws(import_node_path10.default.resolve(s3, t.name), e, i), ps(import_node_path10.default.resolve(s3, t.name), e, i);
 };
 var ws = (s3, t, e) => {
   let i;
   try {
-    i = import_node_fs7.default.readdirSync(s3, { withFileTypes: true });
+    i = import_node_fs8.default.readdirSync(s3, { withFileTypes: true });
   } catch (r) {
     let n = r;
     if (n?.code === "ENOENT") return;
@@ -12700,32 +12936,32 @@ var St = class extends Error {
   }
 };
 var no = (s3, t) => {
-  import_node_fs8.default.stat(s3, (e, i) => {
+  import_node_fs9.default.stat(s3, (e, i) => {
     (e || !i.isDirectory()) && (e = new Se(s3, e?.code || "ENOTDIR")), t(e);
   });
 };
 var gr = (s3, t, e) => {
   s3 = f(s3);
   let i = t.umask ?? 18, r = t.mode | 448, n = (r & i) !== 0, o = t.uid, h = t.gid, a = typeof o == "number" && typeof h == "number" && (o !== t.processUid || h !== t.processGid), l = t.preserve, c = t.unlink, d = f(t.cwd), y = (E, x) => {
-    E ? e(E) : x && a ? Es(x, o, h, (Le) => y(Le)) : n ? import_node_fs8.default.chmod(s3, r, e) : e();
+    E ? e(E) : x && a ? Es(x, o, h, (Le) => y(Le)) : n ? import_node_fs9.default.chmod(s3, r, e) : e();
   };
   if (s3 === d) return no(s3, y);
   if (l) return import_promises.default.mkdir(s3, { mode: r, recursive: true }).then((E) => y(null, E ?? void 0), y);
-  let D = f(import_node_path10.default.relative(d, s3)).split("/");
+  let D = f(import_node_path11.default.relative(d, s3)).split("/");
   Ss(d, D, r, c, d, void 0, y);
 };
 var Ss = (s3, t, e, i, r, n, o) => {
   if (t.length === 0) return o(null, n);
-  let h = t.shift(), a = f(import_node_path10.default.resolve(s3 + "/" + h));
-  import_node_fs8.default.mkdir(a, e, br(a, t, e, i, r, n, o));
+  let h = t.shift(), a = f(import_node_path11.default.resolve(s3 + "/" + h));
+  import_node_fs9.default.mkdir(a, e, br(a, t, e, i, r, n, o));
 };
 var br = (s3, t, e, i, r, n, o) => (h) => {
-  h ? import_node_fs8.default.lstat(s3, (a, l) => {
+  h ? import_node_fs9.default.lstat(s3, (a, l) => {
     if (a) a.path = a.path && f(a.path), o(a);
     else if (l.isDirectory()) Ss(s3, t, e, i, r, n, o);
-    else if (i) import_node_fs8.default.unlink(s3, (c) => {
+    else if (i) import_node_fs9.default.unlink(s3, (c) => {
       if (c) return o(c);
-      import_node_fs8.default.mkdir(s3, e, br(s3, t, e, i, r, n, o));
+      import_node_fs9.default.mkdir(s3, e, br(s3, t, e, i, r, n, o));
     });
     else {
       if (l.isSymbolicLink()) return o(new St(s3, s3 + "/" + t.join("/")));
@@ -12736,7 +12972,7 @@ var br = (s3, t, e, i, r, n, o) => (h) => {
 var oo = (s3) => {
   let t = false, e;
   try {
-    t = import_node_fs8.default.statSync(s3).isDirectory();
+    t = import_node_fs9.default.statSync(s3).isDirectory();
   } catch (i) {
     e = i?.code;
   } finally {
@@ -12746,20 +12982,20 @@ var oo = (s3) => {
 var _r = (s3, t) => {
   s3 = f(s3);
   let e = t.umask ?? 18, i = t.mode | 448, r = (i & e) !== 0, n = t.uid, o = t.gid, h = typeof n == "number" && typeof o == "number" && (n !== t.processUid || o !== t.processGid), a = t.preserve, l = t.unlink, c = f(t.cwd), d = (E) => {
-    E && h && ws(E, n, o), r && import_node_fs8.default.chmodSync(s3, i);
+    E && h && ws(E, n, o), r && import_node_fs9.default.chmodSync(s3, i);
   };
   if (s3 === c) return oo(c), d();
-  if (a) return d(import_node_fs8.default.mkdirSync(s3, { mode: i, recursive: true }) ?? void 0);
-  let T = f(import_node_path10.default.relative(c, s3)).split("/"), D;
+  if (a) return d(import_node_fs9.default.mkdirSync(s3, { mode: i, recursive: true }) ?? void 0);
+  let T = f(import_node_path11.default.relative(c, s3)).split("/"), D;
   for (let E = T.shift(), x = c; E && (x += "/" + E); E = T.shift()) {
-    x = f(import_node_path10.default.resolve(x));
+    x = f(import_node_path11.default.resolve(x));
     try {
-      import_node_fs8.default.mkdirSync(x, i), D = D || x;
+      import_node_fs9.default.mkdirSync(x, i), D = D || x;
     } catch {
-      let Le = import_node_fs8.default.lstatSync(x);
+      let Le = import_node_fs9.default.lstatSync(x);
       if (Le.isDirectory()) continue;
       if (l) {
-        import_node_fs8.default.unlinkSync(x), import_node_fs8.default.mkdirSync(x, i), D = D || x;
+        import_node_fs9.default.unlinkSync(x), import_node_fs9.default.mkdirSync(x, i), D = D || x;
         continue;
       } else if (Le.isSymbolicLink()) return new St(x, x + "/" + T.join("/"));
     }
@@ -12781,14 +13017,14 @@ var ho = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform;
 var ao = ho === "win32";
 var lo = (s3) => s3.split("/").slice(0, -1).reduce((e, i) => {
   let r = e.at(-1);
-  return r !== void 0 && (i = (0, import_node_path11.join)(r, i)), e.push(i || "/"), e;
+  return r !== void 0 && (i = (0, import_node_path12.join)(r, i)), e.push(i || "/"), e;
 }, []);
 var yi = class {
   #t = /* @__PURE__ */ new Map();
   #i = /* @__PURE__ */ new Map();
   #s = /* @__PURE__ */ new Set();
   reserve(t, e) {
-    t = ao ? ["win32 parallelization disabled"] : t.map((r) => ut((0, import_node_path11.join)(Tr(r))));
+    t = ao ? ["win32 parallelization disabled"] : t.map((r) => ut((0, import_node_path12.join)(Tr(r))));
     let i = new Set(t.map((r) => lo(r)).reduce((r, n) => r.concat(n)));
     this.#i.set(e, { dirs: i, paths: t });
     for (let r of t) {
@@ -12878,17 +13114,17 @@ var fo = process.env.TESTING_TAR_FAKE_PLATFORM || process.platform;
 var Te = fo === "win32";
 var mo = 1024;
 var uo = (s3, t) => {
-  if (!Te) return import_node_fs6.default.unlink(s3, t);
+  if (!Te) return import_node_fs7.default.unlink(s3, t);
   let e = s3 + ".DELETE." + (0, import_node_crypto.randomBytes)(16).toString("hex");
-  import_node_fs6.default.rename(s3, e, (i) => {
+  import_node_fs7.default.rename(s3, e, (i) => {
     if (i) return t(i);
-    import_node_fs6.default.unlink(e, t);
+    import_node_fs7.default.unlink(e, t);
   });
 };
 var po = (s3) => {
-  if (!Te) return import_node_fs6.default.unlinkSync(s3);
+  if (!Te) return import_node_fs7.default.unlinkSync(s3);
   let t = s3 + ".DELETE." + (0, import_node_crypto.randomBytes)(16).toString("hex");
-  import_node_fs6.default.renameSync(s3, t), import_node_fs6.default.unlinkSync(t);
+  import_node_fs7.default.renameSync(s3, t), import_node_fs7.default.unlinkSync(t);
 };
 var vr = (s3, t, e) => s3 !== void 0 && s3 === s3 >>> 0 ? s3 : t !== void 0 && t === t >>> 0 ? t : e;
 var Xt = class extends rt {
@@ -12928,7 +13164,7 @@ var Xt = class extends rt {
       if (t.preserveOwner) throw new TypeError("cannot preserve owner in archive and also set owner explicitly");
       this.uid = t.uid, this.gid = t.gid, this.setOwner = true;
     } else this.uid = void 0, this.gid = void 0, this.setOwner = false;
-    this.preserveOwner = t.preserveOwner === void 0 && typeof t.uid != "number" ? process.getuid?.() === 0 : !!t.preserveOwner, this.processUid = (this.preserveOwner || this.setOwner) && process.getuid ? process.getuid() : void 0, this.processGid = (this.preserveOwner || this.setOwner) && process.getgid ? process.getgid() : void 0, this.maxDepth = typeof t.maxDepth == "number" ? t.maxDepth : mo, this.forceChown = t.forceChown === true, this.win32 = !!t.win32 || Te, this.newer = !!t.newer, this.keep = !!t.keep, this.noMtime = !!t.noMtime, this.preservePaths = !!t.preservePaths, this.unlink = !!t.unlink, this.cwd = f(import_node_path8.default.resolve(t.cwd || process.cwd())), this.strip = Number(t.strip) || 0, this.processUmask = this.chmod ? typeof t.processUmask == "number" ? t.processUmask : Lr() : 0, this.umask = typeof t.umask == "number" ? t.umask : this.processUmask, this.dmode = t.dmode || 511 & ~this.umask, this.fmode = t.fmode || 438 & ~this.umask, this.on("entry", (e) => this[Dr](e));
+    this.preserveOwner = t.preserveOwner === void 0 && typeof t.uid != "number" ? process.getuid?.() === 0 : !!t.preserveOwner, this.processUid = (this.preserveOwner || this.setOwner) && process.getuid ? process.getuid() : void 0, this.processGid = (this.preserveOwner || this.setOwner) && process.getgid ? process.getgid() : void 0, this.maxDepth = typeof t.maxDepth == "number" ? t.maxDepth : mo, this.forceChown = t.forceChown === true, this.win32 = !!t.win32 || Te, this.newer = !!t.newer, this.keep = !!t.keep, this.noMtime = !!t.noMtime, this.preservePaths = !!t.preservePaths, this.unlink = !!t.unlink, this.cwd = f(import_node_path9.default.resolve(t.cwd || process.cwd())), this.strip = Number(t.strip) || 0, this.processUmask = this.chmod ? typeof t.processUmask == "number" ? t.processUmask : Lr() : 0, this.umask = typeof t.umask == "number" ? t.umask : this.processUmask, this.dmode = t.dmode || 511 & ~this.umask, this.fmode = t.fmode || 438 & ~this.umask, this.on("entry", (e) => this[Dr](e));
   }
   warn(t, e, i = {}) {
     return (t === "TAR_BAD_ARCHIVE" || t === "TAR_ABORT") && (i.recoverable = false), super.warn(t, e, i);
@@ -12942,7 +13178,7 @@ var Xt = class extends rt {
     let [n, o] = ce(i), h = o.replaceAll(/\\/g, "/").split("/");
     if (h.includes("..") || Te && /^[a-z]:\.\.$/i.test(h[0] ?? "")) {
       if (e === "path" || r === "Link") return this.warn("TAR_ENTRY_ERROR", `${e} contains '..'`, { entry: t, [e]: i }), false;
-      let a = import_node_path8.default.posix.dirname(t.path), l = import_node_path8.default.posix.normalize(import_node_path8.default.posix.join(a, h.join("/")));
+      let a = import_node_path9.default.posix.dirname(t.path), l = import_node_path9.default.posix.normalize(import_node_path9.default.posix.join(a, h.join("/")));
       if (l.startsWith("../") || l === "..") return this.warn("TAR_ENTRY_ERROR", `${e} escapes extraction directory`, { entry: t, [e]: i }), false;
     }
     return n && (t[e] = String(o), this.warn("TAR_ENTRY_INFO", `stripping ${n} from absolute ${e}`, { entry: t, [e]: i })), true;
@@ -12960,12 +13196,12 @@ var Xt = class extends rt {
     }
     if (isFinite(this.maxDepth) && i.length > this.maxDepth) return this.warn("TAR_ENTRY_ERROR", "path excessively deep", { entry: t, path: e, depth: i.length, maxDepth: this.maxDepth }), false;
     if (!this[Rs](t, "path") || !this[Rs](t, "linkpath")) return false;
-    if (t.absolute = import_node_path8.default.isAbsolute(t.path) ? f(import_node_path8.default.resolve(t.path)) : f(import_node_path8.default.resolve(this.cwd, t.path)), !this.preservePaths && typeof t.absolute == "string" && t.absolute.indexOf(this.cwd + "/") !== 0 && t.absolute !== this.cwd) return this.warn("TAR_ENTRY_ERROR", "path escaped extraction target", { entry: t, path: f(t.path), resolvedPath: t.absolute, cwd: this.cwd }), false;
+    if (t.absolute = import_node_path9.default.isAbsolute(t.path) ? f(import_node_path9.default.resolve(t.path)) : f(import_node_path9.default.resolve(this.cwd, t.path)), !this.preservePaths && typeof t.absolute == "string" && t.absolute.indexOf(this.cwd + "/") !== 0 && t.absolute !== this.cwd) return this.warn("TAR_ENTRY_ERROR", "path escaped extraction target", { entry: t, path: f(t.path), resolvedPath: t.absolute, cwd: this.cwd }), false;
     if (t.absolute === this.cwd && t.type !== "Directory" && t.type !== "GNUDumpDir") return false;
     if (this.win32) {
-      let { root: r } = import_node_path8.default.win32.parse(String(t.absolute));
+      let { root: r } = import_node_path9.default.win32.parse(String(t.absolute));
       t.absolute = r + ts(String(t.absolute).slice(r.length));
-      let { root: n } = import_node_path8.default.win32.parse(t.path);
+      let { root: n } = import_node_path9.default.win32.parse(t.path);
       t.path = n + ts(t.path.slice(n.length));
     }
     return true;
@@ -13004,16 +13240,16 @@ var Xt = class extends rt {
   [Ts](t, e) {
     let i = typeof t.mode == "number" ? t.mode & 4095 : this.fmode, r = new et(String(t.absolute), { flags: us(t.size), mode: i, autoClose: false });
     r.on("error", (a) => {
-      r.fd && import_node_fs6.default.close(r.fd, () => {
+      r.fd && import_node_fs7.default.close(r.fd, () => {
       }), r.write = () => true, this[O](a, t), e();
     });
     let n = 1, o = (a) => {
       if (a) {
-        r.fd && import_node_fs6.default.close(r.fd, () => {
+        r.fd && import_node_fs7.default.close(r.fd, () => {
         }), this[O](a, t), e();
         return;
       }
-      --n === 0 && r.fd !== void 0 && import_node_fs6.default.close(r.fd, (l) => {
+      --n === 0 && r.fd !== void 0 && import_node_fs7.default.close(r.fd, (l) => {
         l ? this[O](l, t) : this[$t](), e();
       });
     };
@@ -13022,12 +13258,12 @@ var Xt = class extends rt {
       if (typeof l == "number" && t.mtime && !this.noMtime) {
         n++;
         let c = t.atime || /* @__PURE__ */ new Date(), d = t.mtime;
-        import_node_fs6.default.futimes(l, c, d, (y) => y ? import_node_fs6.default.utimes(a, c, d, (T) => o(T && y)) : o());
+        import_node_fs7.default.futimes(l, c, d, (y) => y ? import_node_fs7.default.utimes(a, c, d, (T) => o(T && y)) : o());
       }
       if (typeof l == "number" && this[ge](t)) {
         n++;
         let c = this[be](t), d = this[_e](t);
-        typeof c == "number" && typeof d == "number" && import_node_fs6.default.fchown(l, c, d, (y) => y ? import_node_fs6.default.chown(a, c, d, (T) => o(T && y)) : o());
+        typeof c == "number" && typeof d == "number" && import_node_fs7.default.fchown(l, c, d, (y) => y ? import_node_fs7.default.chown(a, c, d, (T) => o(T && y)) : o());
       }
       o();
     });
@@ -13046,20 +13282,20 @@ var Xt = class extends rt {
       let n = 1, o = () => {
         --n === 0 && (e(), this[$t](), t.resume());
       };
-      t.mtime && !this.noMtime && (n++, import_node_fs6.default.utimes(String(t.absolute), t.atime || /* @__PURE__ */ new Date(), t.mtime, o)), this[ge](t) && (n++, import_node_fs6.default.chown(String(t.absolute), Number(this[be](t)), Number(this[_e](t)), o)), o();
+      t.mtime && !this.noMtime && (n++, import_node_fs7.default.utimes(String(t.absolute), t.atime || /* @__PURE__ */ new Date(), t.mtime, o)), this[ge](t) && (n++, import_node_fs7.default.chown(String(t.absolute), Number(this[be](t)), Number(this[_e](t)), o)), o();
     });
   }
   [Cr](t) {
     t.unsupported = true, this.warn("TAR_ENTRY_UNSUPPORTED", `unsupported entry type: ${t.type}`, { entry: t }), t.resume();
   }
   [Ar](t, e) {
-    let i = f(import_node_path8.default.relative(this.cwd, import_node_path8.default.resolve(import_node_path8.default.dirname(String(t.absolute)), String(t.linkpath)))).split("/");
+    let i = f(import_node_path9.default.relative(this.cwd, import_node_path9.default.resolve(import_node_path9.default.dirname(String(t.absolute)), String(t.linkpath)))).split("/");
     this[Re](t, this.cwd, i, () => this[gi](t, String(t.linkpath), "symlink", e), (r) => {
       this[O](r, t), e();
     });
   }
   [Ir](t, e) {
-    let i = f(import_node_path8.default.resolve(this.cwd, String(t.linkpath))), r = f(String(t.linkpath)).split("/");
+    let i = f(import_node_path9.default.resolve(this.cwd, String(t.linkpath))), r = f(String(t.linkpath)).split("/");
     this[Re](t, this.cwd, r, () => this[gi](t, i, "link", e), (n) => {
       this[O](n, t), e();
     });
@@ -13067,10 +13303,10 @@ var Xt = class extends rt {
   [Re](t, e, i, r, n) {
     let o = i.shift();
     if (this.preservePaths || o === void 0) return r();
-    let h = import_node_path8.default.resolve(e, o);
-    import_node_fs6.default.lstat(h, (a, l) => {
+    let h = import_node_path9.default.resolve(e, o);
+    import_node_fs7.default.lstat(h, (a, l) => {
       if (a) return r();
-      if (l?.isSymbolicLink()) return n(new St(h, import_node_path8.default.resolve(h, i.join("/"))));
+      if (l?.isSymbolicLink()) return n(new St(h, import_node_path9.default.resolve(h, i.join("/"))));
       this[Re](t, h, i, r, n);
     });
   }
@@ -13104,7 +13340,7 @@ var Xt = class extends rt {
       });
     }, n = () => {
       if (t.absolute !== this.cwd) {
-        let h = f(import_node_path8.default.dirname(String(t.absolute)));
+        let h = f(import_node_path9.default.dirname(String(t.absolute)));
         if (h !== this.cwd) return this[yt](h, this.dmode, (a) => {
           if (a) {
             this[O](a, t), i();
@@ -13115,7 +13351,7 @@ var Xt = class extends rt {
       }
       o();
     }, o = () => {
-      import_node_fs6.default.lstat(String(t.absolute), (h, a) => {
+      import_node_fs7.default.lstat(String(t.absolute), (h, a) => {
         if (a && (this.keep || this.newer && a.mtime > (t.mtime ?? a.mtime))) {
           this[Ls](t), i();
           return;
@@ -13124,9 +13360,9 @@ var Xt = class extends rt {
         if (a.isDirectory()) {
           if (t.type === "Directory") {
             let l = this.chmod && t.mode && (a.mode & 4095) !== t.mode, c = (d) => this[P](d ?? null, t, i);
-            return l ? import_node_fs6.default.chmod(String(t.absolute), Number(t.mode), c) : c();
+            return l ? import_node_fs7.default.chmod(String(t.absolute), Number(t.mode), c) : c();
           }
-          if (t.absolute !== this.cwd) return import_node_fs6.default.rmdir(String(t.absolute), (l) => this[P](l ?? null, t, i));
+          if (t.absolute !== this.cwd) return import_node_fs7.default.rmdir(String(t.absolute), (l) => this[P](l ?? null, t, i));
         }
         if (t.absolute === this.cwd) return this[P](null, t, i);
         uo(String(t.absolute), (l) => this[P](l ?? null, t, i));
@@ -13154,7 +13390,7 @@ var Xt = class extends rt {
     }
   }
   [gi](t, e, i, r) {
-    import_node_fs6.default[i](e, String(t.absolute), (n) => {
+    import_node_fs7.default[i](e, String(t.absolute), (n) => {
       n ? this[O](n, t) : (this[$t](), t.resume()), r();
     });
   }
@@ -13179,23 +13415,23 @@ var xe = class extends Xt {
       this[Oe] = true;
     }
     if (t.absolute !== this.cwd) {
-      let n = f(import_node_path8.default.dirname(String(t.absolute)));
+      let n = f(import_node_path9.default.dirname(String(t.absolute)));
       if (n !== this.cwd) {
         let o = this[yt](n, this.dmode);
         if (o) return this[O](o, t);
       }
     }
-    let [e, i] = ye(() => import_node_fs6.default.lstatSync(String(t.absolute)));
+    let [e, i] = ye(() => import_node_fs7.default.lstatSync(String(t.absolute)));
     if (i && (this.keep || this.newer && i.mtime > (t.mtime ?? i.mtime))) return this[Ls](t);
     if (e || this[Os](t, i)) return this[P](null, t);
     if (i.isDirectory()) {
       if (t.type === "Directory") {
         let o = this.chmod && t.mode && (i.mode & 4095) !== t.mode, [h] = o ? ye(() => {
-          import_node_fs6.default.chmodSync(String(t.absolute), Number(t.mode));
+          import_node_fs7.default.chmodSync(String(t.absolute), Number(t.mode));
         }) : [];
         return this[P](h, t);
       }
-      let [n] = ye(() => import_node_fs6.default.rmdirSync(String(t.absolute)));
+      let [n] = ye(() => import_node_fs7.default.rmdirSync(String(t.absolute)));
       this[P](n, t);
     }
     let [r] = t.absolute === this.cwd ? [] : ye(() => po(String(t.absolute)));
@@ -13205,21 +13441,21 @@ var xe = class extends Xt {
     let i = typeof t.mode == "number" ? t.mode & 4095 : this.fmode, r = (h) => {
       let a;
       try {
-        import_node_fs6.default.closeSync(n);
+        import_node_fs7.default.closeSync(n);
       } catch (l) {
         a = l;
       }
       (h || a) && this[O](h || a, t), e();
     }, n;
     try {
-      n = import_node_fs6.default.openSync(String(t.absolute), us(t.size), i);
+      n = import_node_fs7.default.openSync(String(t.absolute), us(t.size), i);
     } catch (h) {
       return r(h);
     }
     let o = this.transform && this.transform(t) || t;
     o !== t && (o.on("error", (h) => this[O](h, t)), t.pipe(o)), o.on("data", (h) => {
       try {
-        import_node_fs6.default.writeSync(n, h, 0, h.length);
+        import_node_fs7.default.writeSync(n, h, 0, h.length);
       } catch (a) {
         r(a);
       }
@@ -13228,10 +13464,10 @@ var xe = class extends Xt {
       if (t.mtime && !this.noMtime) {
         let a = t.atime || /* @__PURE__ */ new Date(), l = t.mtime;
         try {
-          import_node_fs6.default.futimesSync(n, a, l);
+          import_node_fs7.default.futimesSync(n, a, l);
         } catch (c) {
           try {
-            import_node_fs6.default.utimesSync(String(t.absolute), a, l);
+            import_node_fs7.default.utimesSync(String(t.absolute), a, l);
           } catch {
             h = c;
           }
@@ -13240,10 +13476,10 @@ var xe = class extends Xt {
       if (this[ge](t)) {
         let a = this[be](t), l = this[_e](t);
         try {
-          import_node_fs6.default.fchownSync(n, Number(a), Number(l));
+          import_node_fs7.default.fchownSync(n, Number(a), Number(l));
         } catch (c) {
           try {
-            import_node_fs6.default.chownSync(String(t.absolute), Number(a), Number(l));
+            import_node_fs7.default.chownSync(String(t.absolute), Number(a), Number(l));
           } catch {
             h = h || c;
           }
@@ -13259,11 +13495,11 @@ var xe = class extends Xt {
       return;
     }
     if (t.mtime && !this.noMtime) try {
-      import_node_fs6.default.utimesSync(String(t.absolute), t.atime || /* @__PURE__ */ new Date(), t.mtime);
+      import_node_fs7.default.utimesSync(String(t.absolute), t.atime || /* @__PURE__ */ new Date(), t.mtime);
     } catch {
     }
     if (this[ge](t)) try {
-      import_node_fs6.default.chownSync(String(t.absolute), Number(this[be](t)), Number(this[_e](t)));
+      import_node_fs7.default.chownSync(String(t.absolute), Number(this[be](t)), Number(this[_e](t)));
     } catch {
     }
     e(), t.resume();
@@ -13279,30 +13515,30 @@ var xe = class extends Xt {
     if (this.preservePaths || i.length === 0) return r();
     let o = e;
     for (let h of i) {
-      o = import_node_path8.default.resolve(o, h);
-      let [a, l] = ye(() => import_node_fs6.default.lstatSync(o));
+      o = import_node_path9.default.resolve(o, h);
+      let [a, l] = ye(() => import_node_fs7.default.lstatSync(o));
       if (a) return r();
-      if (l.isSymbolicLink()) return n(new St(o, import_node_path8.default.resolve(e, i.join("/"))));
+      if (l.isSymbolicLink()) return n(new St(o, import_node_path9.default.resolve(e, i.join("/"))));
     }
     r();
   }
   [gi](t, e, i, r) {
     let n = `${i}Sync`;
     try {
-      import_node_fs6.default[n](e, String(t.absolute)), r(), t.resume();
+      import_node_fs7.default[n](e, String(t.absolute)), r(), t.resume();
     } catch (o) {
       return this[O](o, t);
     }
   }
 };
 var Eo = (s3) => {
-  let t = new xe(s3), e = s3.file, i = import_node_fs5.default.statSync(e), r = s3.maxReadSize || 16 * 1024 * 1024;
+  let t = new xe(s3), e = s3.file, i = import_node_fs6.default.statSync(e), r = s3.maxReadSize || 16 * 1024 * 1024;
   new Be(e, { readSize: r, size: i.size }).pipe(t);
 };
 var wo = (s3, t) => {
   let e = new Xt(s3), i = s3.maxReadSize || 16 * 1024 * 1024, r = s3.file;
   return new Promise((o, h) => {
-    e.on("error", h), e.on("close", o), import_node_fs5.default.stat(r, (a, l) => {
+    e.on("error", h), e.on("close", o), import_node_fs6.default.stat(r, (a, l) => {
       if (a) h(a);
       else {
         let c = new _t(r, { readSize: i, size: l.size });
@@ -13318,15 +13554,15 @@ var yo = (s3, t) => {
   let e = new kt(s3), i = true, r, n;
   try {
     try {
-      r = import_node_fs9.default.openSync(s3.file, "r+");
+      r = import_node_fs10.default.openSync(s3.file, "r+");
     } catch (a) {
-      if (a?.code === "ENOENT") r = import_node_fs9.default.openSync(s3.file, "w+");
+      if (a?.code === "ENOENT") r = import_node_fs10.default.openSync(s3.file, "w+");
       else throw a;
     }
-    let o = import_node_fs9.default.fstatSync(r), h = Buffer.alloc(512);
+    let o = import_node_fs10.default.fstatSync(r), h = Buffer.alloc(512);
     t: for (n = 0; n < o.size; n += 512) {
       for (let c = 0, d = 0; c < 512; c += d) {
-        if (d = import_node_fs9.default.readSync(r, h, c, h.length - c, n + c), n === 0 && h[0] === 31 && h[1] === 139) throw new Error("cannot append to compressed archives");
+        if (d = import_node_fs10.default.readSync(r, h, c, h.length - c, n + c), n === 0 && h[0] === 31 && h[1] === 139) throw new Error("cannot append to compressed archives");
         if (!d) break t;
       }
       let a = new F(h);
@@ -13338,7 +13574,7 @@ var yo = (s3, t) => {
     i = false, Ro(s3, e, n, r, t);
   } finally {
     if (i) try {
-      import_node_fs9.default.closeSync(r);
+      import_node_fs10.default.closeSync(r);
     } catch {
     }
   }
@@ -13351,29 +13587,29 @@ var go = (s3, t) => {
   t = Array.from(t);
   let e = new wt(s3), i = (n, o, h) => {
     let a = (T, D) => {
-      T ? import_node_fs9.default.close(n, (E) => h(T)) : h(null, D);
+      T ? import_node_fs10.default.close(n, (E) => h(T)) : h(null, D);
     }, l = 0;
     if (o === 0) return a(null, 0);
     let c = 0, d = Buffer.alloc(512), y = (T, D) => {
       if (T || D === void 0) return a(T);
-      if (c += D, c < 512 && D) return import_node_fs9.default.read(n, d, c, d.length - c, l + c, y);
+      if (c += D, c < 512 && D) return import_node_fs10.default.read(n, d, c, d.length - c, l + c, y);
       if (l === 0 && d[0] === 31 && d[1] === 139) return a(new Error("cannot append to compressed archives"));
       if (c < 512) return a(null, l);
       let E = new F(d);
       if (!E.cksumValid) return a(null, l);
       let x = 512 * Math.ceil((E.size ?? 0) / 512);
       if (l + x + 512 > o || (l += x + 512, l >= o)) return a(null, l);
-      s3.mtimeCache && E.mtime && s3.mtimeCache.set(String(E.path), E.mtime), c = 0, import_node_fs9.default.read(n, d, 0, 512, l, y);
+      s3.mtimeCache && E.mtime && s3.mtimeCache.set(String(E.path), E.mtime), c = 0, import_node_fs10.default.read(n, d, 0, 512, l, y);
     };
-    import_node_fs9.default.read(n, d, 0, 512, l, y);
+    import_node_fs10.default.read(n, d, 0, 512, l, y);
   };
   return new Promise((n, o) => {
     e.on("error", o);
     let h = "r+", a = (l, c) => {
-      if (l && l.code === "ENOENT" && h === "r+") return h = "w+", import_node_fs9.default.open(s3.file, h, a);
+      if (l && l.code === "ENOENT" && h === "r+") return h = "w+", import_node_fs10.default.open(s3.file, h, a);
       if (l || !c) return o(l);
-      import_node_fs9.default.fstat(c, (d, y) => {
-        if (d) return import_node_fs9.default.close(c, () => o(d));
+      import_node_fs10.default.fstat(c, (d, y) => {
+        if (d) return import_node_fs10.default.close(c, () => o(d));
         i(c, y.size, (T, D) => {
           if (T) return o(T);
           let E = new et(s3.file, { fd: c, start: D });
@@ -13381,16 +13617,16 @@ var go = (s3, t) => {
         });
       });
     };
-    import_node_fs9.default.open(s3.file, h, a);
+    import_node_fs10.default.open(s3.file, h, a);
   });
 };
 var bo = (s3, t) => {
   t.forEach((e) => {
-    e.charAt(0) === "@" ? Ct({ file: import_node_path12.default.resolve(s3.cwd, e.slice(1)), sync: true, noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
+    e.charAt(0) === "@" ? Ct({ file: import_node_path13.default.resolve(s3.cwd, e.slice(1)), sync: true, noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
   }), s3.end();
 };
 var _o = async (s3, t) => {
-  for (let e of t) e.charAt(0) === "@" ? await Ct({ file: import_node_path12.default.resolve(String(s3.cwd), e.slice(1)), noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
+  for (let e of t) e.charAt(0) === "@" ? await Ct({ file: import_node_path13.default.resolve(String(s3.cwd), e.slice(1)), noResume: true, onReadEntry: (i) => s3.add(i) }) : s3.add(e);
   s3.end();
 };
 var vt = K(yo, go, () => {
@@ -13418,6 +13654,9 @@ var package_default = {
   type: "module",
   bin: {
     "akashic-docs-packer": "./dist/akashic-docs-packer.cjs"
+  },
+  engines: {
+    node: ">=20"
   },
   files: [
     "dist"
@@ -13467,10 +13706,10 @@ async function pack(repoRoot, outPath, opts = {}) {
     const detail = findings.map((f2) => `${f2.rule}: ${f2.detail}`).join("; ");
     throw new Error(`cannot pack: invalid or missing .akashic/docs.toml (${detail})`);
   }
-  const versionHeaderAbs = import_node_path13.default.join(repoRoot, config.version_header);
+  const versionHeaderAbs = import_node_path14.default.join(repoRoot, config.version_header);
   let versionText;
   try {
-    versionText = (0, import_node_fs10.readFileSync)(versionHeaderAbs, "utf8");
+    versionText = (0, import_node_fs11.readFileSync)(versionHeaderAbs, "utf8");
   } catch {
     throw new Error(`cannot pack: version_header "${config.version_header}" does not exist`);
   }
@@ -13486,7 +13725,7 @@ async function pack(repoRoot, outPath, opts = {}) {
       "cannot pack: no sha given and `git rev-parse HEAD` failed (is repoRoot a git checkout?)"
     );
   }
-  const repo = config.name ?? gitRemoteTail(repoRoot) ?? import_node_path13.default.basename(import_node_path13.default.resolve(repoRoot));
+  const repo = config.name ?? gitRemoteTail(repoRoot) ?? import_node_path14.default.basename(import_node_path14.default.resolve(repoRoot));
   const manifest = {
     repo,
     version: parsedVersion.join("."),
@@ -13496,27 +13735,27 @@ async function pack(repoRoot, outPath, opts = {}) {
     tool_version: package_default.version
   };
   const files = walkDocs(repoRoot, config.docs_root, config.corpus.exclude);
-  const stagingDir = (0, import_node_fs10.mkdtempSync)(import_node_path13.default.join((0, import_node_os.tmpdir)(), "akashic-docs-packer-"));
+  const stagingDir = (0, import_node_fs11.mkdtempSync)(import_node_path14.default.join((0, import_node_os.tmpdir)(), "akashic-docs-packer-"));
   try {
-    (0, import_node_fs10.writeFileSync)(import_node_path13.default.join(stagingDir, "manifest.json"), JSON.stringify(manifest, null, 2));
+    (0, import_node_fs11.writeFileSync)(import_node_path14.default.join(stagingDir, "manifest.json"), JSON.stringify(manifest, null, 2));
     for (const file of files) {
-      const dest = import_node_path13.default.join(stagingDir, ...file.artifactPath.split("/"));
-      (0, import_node_fs10.mkdirSync)(import_node_path13.default.dirname(dest), { recursive: true });
-      (0, import_node_fs10.copyFileSync)(file.absPath, dest);
+      const dest = import_node_path14.default.join(stagingDir, ...file.artifactPath.split("/"));
+      (0, import_node_fs11.mkdirSync)(import_node_path14.default.dirname(dest), { recursive: true });
+      (0, import_node_fs11.copyFileSync)(file.absPath, dest);
     }
-    (0, import_node_fs10.mkdirSync)(import_node_path13.default.dirname(import_node_path13.default.resolve(outPath)), { recursive: true });
+    (0, import_node_fs11.mkdirSync)(import_node_path14.default.dirname(import_node_path14.default.resolve(outPath)), { recursive: true });
     await Qn(
       { gzip: true, file: outPath, cwd: stagingDir, portable: true },
-      (0, import_node_fs10.readdirSync)(stagingDir)
+      (0, import_node_fs11.readdirSync)(stagingDir)
     );
   } finally {
-    (0, import_node_fs10.rmSync)(stagingDir, { recursive: true, force: true });
+    (0, import_node_fs11.rmSync)(stagingDir, { recursive: true, force: true });
   }
   return manifest;
 }
 
 // src/remote.ts
-var import_node_fs11 = require("fs");
+var import_node_fs12 = require("fs");
 var RemoteIngestError = class extends Error {
   status;
   detail;
@@ -13546,7 +13785,7 @@ function resolveToken() {
   return token;
 }
 async function postTarGz(url, tarGzPath, token) {
-  const body = (0, import_node_fs11.readFileSync)(tarGzPath);
+  const body = (0, import_node_fs12.readFileSync)(tarGzPath);
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -13632,12 +13871,18 @@ function printFindingsHuman(findings) {
 }
 function usage() {
   return [
-    "usage: akashic-docs-packer <check|pack|publish> [options]",
+    "usage: akashic-docs-packer <check|parity|pack|publish> [options]",
     "",
     "  check [repoRoot] [--json] [--remote] [--base-url <url>]",
     "      Cheap local contract check. --remote additionally packs and POSTs",
     "      to <baseUrl>/api/v1/ingest/validate for authoritative findings",
     "      (needs --base-url or $AKASHIC_URL, and $AKASHIC_DOCS_TOKEN).",
+    "      Runs the parity scan too when [check.parity] is configured.",
+    "  parity [repoRoot] [--json]",
+    "      Docs\u2194API identifier parity scan alone, driven by the",
+    "      [check.parity] section of .akashic/docs.toml (api_globs, ignore,",
+    "      min_length). Documented identifiers missing from the API surface",
+    "      are reported as warn findings.",
     "  pack <repoRoot> --out <path>",
     "      Writes a byte-exact corpus.tar.gz.",
     "  publish [repoRoot] [--out <path>] [--base-url <url>] [--json]",
@@ -13670,11 +13915,11 @@ function flagString(flags, name) {
   return typeof v2 === "string" ? v2 : void 0;
 }
 async function withTempTarGz(fn) {
-  const dir = (0, import_node_fs12.mkdtempSync)(import_node_path14.default.join((0, import_node_os2.tmpdir)(), "akashic-docs-packer-"));
+  const dir = (0, import_node_fs13.mkdtempSync)(import_node_path15.default.join((0, import_node_os2.tmpdir)(), "akashic-docs-packer-"));
   try {
-    return await fn(import_node_path14.default.join(dir, "corpus.tar.gz"));
+    return await fn(import_node_path15.default.join(dir, "corpus.tar.gz"));
   } finally {
-    (0, import_node_fs12.rmSync)(dir, { recursive: true, force: true });
+    (0, import_node_fs13.rmSync)(dir, { recursive: true, force: true });
   }
 }
 function remoteRejectionAsFindings(err, repoRoot) {
@@ -13732,6 +13977,17 @@ async function runCheck(args) {
   }
   return allFindings.some((f2) => f2.severity === "error") ? 1 : 0;
 }
+function runParityCommand(args) {
+  const { positional, flags } = parseFlags(args);
+  const repoRoot = positional[0] ?? process.cwd();
+  const findings = parity(repoRoot);
+  if (flags.get("json")) {
+    console.log(JSON.stringify(findings, null, 2));
+  } else {
+    printFindingsHuman(findings);
+  }
+  return findings.some((f2) => f2.severity === "error") ? 1 : 0;
+}
 async function runPack(args) {
   const { positional, flags } = parseFlags(args);
   const out = flags.get("out");
@@ -13788,6 +14044,8 @@ async function main() {
   switch (command) {
     case "check":
       return runCheck(rest);
+    case "parity":
+      return runParityCommand(rest);
     case "pack":
       return runPack(rest);
     case "publish":

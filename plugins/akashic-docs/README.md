@@ -27,14 +27,20 @@ no separate install step needed.
 ## What it does
 
 - **`/docs-init`** — detects this repo's docs-publishing setup (version
-  header, `docs_root`/index, nav structure, zh-TW subtree) and scaffolds
-  only what's missing: `.akashic/docs.toml`, a docs skeleton, a
-  `## All pages` nav section, a `test_akashic_docs_parity.py` template, a
-  commented `.gitlab-ci.yml` snippet, and a `.claude/settings.json` snippet
-  enabling both plugins. Never overwrites anything that already exists.
+  header, `docs_root`/index, nav structure, zh-TW subtree, git remote and
+  CI host, public-header layout) and scaffolds only what's missing:
+  `.akashic/docs.toml` (with `name` prefilled from the git remote and a
+  `[check.parity]` section covering the detected API surface), a docs
+  skeleton, a `## All pages` nav section, a CI snippet matched to the
+  host (commented `.gitlab-ci.yml` jobs, or a
+  `.github/workflows/akashic-docs.yml.disabled` workflow), and a
+  `.claude/settings.json` snippet enabling both plugins from whichever
+  marketplace this plugin was actually installed from. Never overwrites
+  anything that already exists.
 - **`/docs-check`** — runs the packer's contract check (local, or
-  `--remote` for authoritative platform validation) and walks through
-  fixing whatever it finds, re-checking until clean.
+  `--remote` for authoritative platform validation) plus the
+  `[check.parity]` docs↔API identifier scan when configured, and walks
+  through fixing whatever it finds, re-checking until clean.
 - **`docs-authoring` skill** — the rules a conformant page has to follow
   (self-contained pages, the `**Language:**` line, untranslated
   identifiers, the GFM+alerts+mermaid+footnotes dialect, machine-readable

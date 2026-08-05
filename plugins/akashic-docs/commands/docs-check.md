@@ -62,6 +62,9 @@ and explain each one in plain language rather than dumping the raw JSON:
 | `remote_check_failed` (only with `--remote`) | The platform rejected the packed corpus | Read `detail` for the platform's own error/findings and fix accordingly |
 | `remote_check_skipped` (info, only with `--remote`) | Local errors already found — network round-trip was skipped | Fix the local errors first, then re-run with `--remote` |
 | `exclude_preview` (info) | Preview of how many files `[corpus].exclude` globs would drop | Informational only — verify the count matches intent |
+| `parity_unknown_identifier` (warn) | A backtick identifier in a docs page isn't found in any `[check.parity].api_globs` file — likely docs drift, and the platform's EXPLAINS docs↔code linking would fail to anchor it | Fix the identifier (or the docs), or add a deliberate exception to `[check.parity].ignore` |
+| `parity_config_invalid` | `[check.parity]` exists but is malformed (missing/invalid `api_globs`, bad `ignore`/`min_length` type) | Correct the section per `detail` |
+| `parity_api_files_empty` (warn) | `[check.parity].api_globs` matched no files | Fix the globs — they're repo-root-relative |
 
 The exit code is `1` whenever any `error`-severity finding is present, `0`
 otherwise — `warn`/`info` findings don't block, but still surface them so

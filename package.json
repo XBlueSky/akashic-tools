@@ -6,9 +6,9 @@
     "packages/*"
   ],
   "scripts": {
-    "test": "if [ -n \"$(ls -A packages 2>/dev/null)\" ]; then npm test --workspaces --if-present; else echo 'no packages yet — skipping test'; fi",
+    "test": "npm test --workspaces --if-present",
     "typecheck": "tsc -b",
-    "build": "if [ -n \"$(ls -A packages 2>/dev/null)\" ]; then npm run build --workspaces --if-present; else echo 'no packages yet — skipping build'; fi"
+    "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

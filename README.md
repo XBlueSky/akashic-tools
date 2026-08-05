@@ -31,7 +31,7 @@ Installing `akashic-docs` alone also pulls in `akashic` automatically
 
 ```
 .claude-plugin/marketplace.json   marketplace manifest (lists both plugins)
-plugins/akashic/                  consumer plugin (MCP client)
+plugins/akashic/                  consumer plugin (MCP client, /akashic-discover)
 plugins/akashic-docs/             publisher plugin (commands + docs.toml scaffolding)
 packages/                         TS workspace — the docs "packer" CLI/library
 ```
@@ -47,14 +47,17 @@ packages/                         TS workspace — the docs "packer" CLI/library
 ## Status
 
 The kit is complete: marketplace + both plugin skeletons, the `akashic`
-plugin's MCP config (OAuth-backed HTTP connection, `using-akashic` skill),
-the `akashic-docs` plugin's commands (`/docs-init` scaffolding,
-`/docs-check` fix loop, `docs-authoring` skill), and the
-`@xbluesky/akashic-docs-packer` CLI (`check`/`pack`/`publish`, `--remote`
-platform validation) all land and are wired to the environment variables
-above. CI runs typecheck/test/build, `plugin validate`, and a
-contract-sync gate (vendored schemas/fixtures drift + ajv parity) on every
-push/PR.
+plugin's MCP config (OAuth-backed HTTP connection, `using-akashic` skill,
+`/akashic-discover` for installing per-repo skills from the platform), the
+`akashic-docs` plugin's commands (`/docs-init` scaffolding with git-host
+detection and GitHub/GitLab CI snippets, `/docs-check` fix loop,
+`docs-authoring` skill), and the `@xbluesky/akashic-docs-packer` CLI
+(`check`/`parity`/`pack`/`publish`, `--remote` platform validation, the
+`[check.parity]` docs↔API identifier scan) all land and are wired to the
+environment variables above. CI runs typecheck/test/build (Linux +
+Windows), `plugin validate`, and a contract-sync gate (vendored
+schemas/fixtures drift + ajv parity) on every push/PR. The packer is not
+yet published to npm (deliberately — see `.releaserc.json`'s `dryRun`).
 
 ## License
 
