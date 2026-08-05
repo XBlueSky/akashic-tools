@@ -30,6 +30,12 @@ version/commit stamp for skew before trusting it. See
 [`skills/using-akashic/SKILL.md`](./skills/using-akashic/SKILL.md) for the
 full workflow.
 
+It also ships **`/akashic-discover`** — enumerate every internal library
+with docs published on the platform and install their generated per-repo
+skills (`/docs/{repo}/skill.md`) into the current project's
+`.claude/skills/`, so those libraries auto-trigger in future sessions
+instead of relying on a developer knowing to search for them.
+
 ## Configuration
 
 | Variable | Default | Notes |
