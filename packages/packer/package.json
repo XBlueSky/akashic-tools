@@ -1,0 +1,30 @@
+{
+  "name": "@xbluesky/akashic-docs-packer",
+  "version": "0.1.0",
+  "description": "akashic docs CI packer — cheap local contract check + byte-exact corpus.tar.gz packing",
+  "type": "module",
+  "bin": {
+    "akashic-docs-packer": "./dist/akashic-docs-packer.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "picomatch": "^4.0.5",
+    "smol-toml": "^1.7.0",
+    "tar": "^7.5.20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/picomatch": "^4.0.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5"
+  }
+}
