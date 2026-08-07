@@ -8,7 +8,7 @@ description: This skill should be used when a finding, decision, configuration q
 Discipline for writing to the Akashic Record knowledge base via the
 `akashic` MCP server: when to save, how to categorize, and how to retire
 outdated notes. This is not a tool-parameter reference — consult each
-tool's schema for call signatures.
+tool's own schema for call signatures.
 
 ## Core rule: search before saving
 

@@ -6,8 +6,8 @@ description: This skill should be used before modifying, refactoring, or deletin
 # Assessing Impact
 
 Blast-radius analysis before changing code, via the `akashic` MCP server.
-This is not a tool-parameter reference — consult each tool's schema for
-call signatures.
+This is not a tool-parameter reference — consult each tool's own schema
+for call signatures.
 
 ## Core rule: measure before you cut
 

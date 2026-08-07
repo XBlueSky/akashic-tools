@@ -7,7 +7,7 @@ description: This skill should be used when exploring or onboarding onto a codeb
 
 Exploration order for a codebase indexed on Akashic Record, via the
 `akashic` MCP server. This is not a tool-parameter reference — consult
-each tool's schema for call signatures.
+each tool's own schema for call signatures.
 
 ## Core rule: wide to narrow
 
