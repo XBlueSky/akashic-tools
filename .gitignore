@@ -12,3 +12,6 @@ packages/*/tsc-out/
 
 # Local Claude Code session state (settings, transcripts) — never published.
 .claude
+
+# SDD working files (local scratch, never published)
+.superpowers/
