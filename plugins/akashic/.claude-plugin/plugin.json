@@ -1,7 +1,7 @@
 {
   "name": "akashic",
-  "version": "0.1.0",
-  "description": "Consumer plugin for the Akashic Record platform — query internal C++ library docs and knowledge graph via MCP",
+  "version": "0.2.0",
+  "description": "Consumer plugin for the Akashic Record platform — internal library docs, knowledge notes, decision history, and code-graph analysis via MCP",
   "author": {
     "name": "XBlueSky"
   },
@@ -11,6 +11,8 @@
     "akashic-record",
     "documentation",
     "knowledge-graph",
+    "code-graph",
+    "decisions",
     "mcp",
     "cpp"
   ]
