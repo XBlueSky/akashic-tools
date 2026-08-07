@@ -111,7 +111,8 @@ own paraphrase of it.
    of this same check but need `$AKASHIC_DOCS_TOKEN` configured. While
    still drafting and without a token handy, call the `check_docs_coverage`
    MCP tool instead — it's a read-only call on the `akashic` server this
-   plugin already depends on, needs no token, and runs the identical
-   validator against an in-memory `{path: content}` map of the pages being
-   drafted, so links/anchors/nav get checked before anything touches disk
-   or the platform.
+   plugin already depends on, needs no `$AKASHIC_DOCS_TOKEN` (the MCP call
+   authenticates through your existing `akashic` OAuth login), and runs the
+   identical validator against an in-memory `{path: content}` map of the
+   pages being drafted, so links/anchors/nav get checked before anything
+   touches disk or the platform.

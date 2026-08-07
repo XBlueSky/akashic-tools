@@ -61,16 +61,19 @@ packages/                         TS workspace — the docs "packer" CLI/library
 
 | Variable | Used by | Default | Notes |
 | --- | --- | --- | --- |
-| `AKASHIC_MCP_URL` | `akashic` plugin's `.mcp.json` | `http://localhost:8081/mcp` | HTTP MCP endpoint for Akashic Record. OAuth is handled automatically by Claude Code — no manual token needed here. |
-| `AKASHIC_URL` | packer `publish` / `check --remote` (also `--base-url`) | — | Base URL of the Akashic Record instance to publish docs to. |
+| `AKASHIC_MCP_URL` | `akashic` plugin's `.mcp.json`, its SessionStart hook, and `/akashic-discover` | `http://localhost:8081/mcp` | HTTP MCP endpoint for Akashic Record. OAuth is handled automatically by Claude Code — no manual token needed here. |
+| `AKASHIC_URL` | packer `publish` / `check --remote` (also `--base-url`); also the `akashic` plugin's SessionStart hook and `/akashic-discover` | — | Base URL of the Akashic Record instance to publish docs to. |
 | `AKASHIC_DOCS_TOKEN` | packer `publish` / `check --remote` | — | Bearer token sent as `Authorization: Bearer $AKASHIC_DOCS_TOKEN` when publishing. |
 
 ## Status
 
 The kit is complete: marketplace + both plugin skeletons, the `akashic`
-plugin's MCP config (OAuth-backed HTTP connection, `using-akashic` skill,
-`/akashic-discover` for installing per-repo skills from the platform), the
-`akashic-docs` plugin's commands (`/docs-init` scaffolding with git-host
+plugin's MCP config (OAuth-backed HTTP connection; five skills —
+`using-akashic`, `capturing-knowledge`, `tracing-decisions`,
+`exploring-code-graph`, `assessing-impact`; `/akashic-discover` for
+installing per-repo skills from the platform; and a SessionStart hook that
+surfaces platform availability), the `akashic-docs` plugin's commands
+(`/docs-init` scaffolding with git-host
 detection and GitHub/GitLab CI snippets, `/docs-check` fix loop,
 `docs-authoring` skill), and the `@xbluesky/akashic-docs-packer` CLI
 (`check`/`parity`/`pack`/`publish`, `--remote` platform validation, the

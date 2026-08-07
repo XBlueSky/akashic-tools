@@ -1,6 +1,6 @@
 ---
 description: List the internal libraries with docs published on Akashic Record, and install their generated per-repo skills into this project so they auto-trigger during future work.
-argument-hint: [repo ...] | --all
+argument-hint: "[repo ...] | --all"
 ---
 
 # /akashic-discover

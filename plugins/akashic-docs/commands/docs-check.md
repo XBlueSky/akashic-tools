@@ -1,6 +1,6 @@
 ---
 description: Run the Akashic Record docs contract check and drive a fix-and-recheck loop until it's clean.
-argument-hint: [--remote]
+argument-hint: "[--remote]"
 allowed-tools: Bash(npx:*), Bash(node:*), Read, Edit, Write, Glob, Grep
 ---
 
