@@ -7,7 +7,7 @@ description: This skill should be used when answering why existing code or archi
 
 Discipline for answering "why is it like this" from recorded history on
 Akashic Record, instead of guessing from code archaeology. This is not a
-tool-parameter reference — consult each tool's schema for call signatures.
+tool-parameter reference — consult each tool's own schema for call signatures.
 
 ## Core rule: recorded decisions beat inference
 
@@ -43,7 +43,7 @@ recorded decision without reading it first wastes everyone's time.
 | Lineage | `get_decision_lineage` | Full SUPERSEDES chain for one decision |
 | Narrative | `list_sagas`, `get_saga_timeline` | Chronological thread around a topic |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do

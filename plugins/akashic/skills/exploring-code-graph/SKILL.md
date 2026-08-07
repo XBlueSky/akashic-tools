@@ -21,13 +21,18 @@ definition you found may be one of three implementations, or dead code.
    counts by category, module and chunk counts. In an unfamiliar repo this
    step is not optional.
 2. **Architecture questions go to the aggregate tools.** `global_query`
-   answers "how does X relate to Y" via community detection;
-   `detect_code_communities` shows how the call graph clusters into
-   modules-in-practice (which may differ from the directory layout).
+   answers broad architecture and theme questions from Leiden community
+   summaries — for a targeted two-symbol relationship, use the symbol and
+   flow tools below instead. `detect_code_communities` shows how the call
+   graph clusters into modules-in-practice (which may differ from the
+   directory layout — and symbols with no CALLS edges appear in no
+   community at all).
 3. **Navigate symbols precisely.** `goto_definition` resolves a name to
    its definition(s); `find_references` lists direct call sites;
-   `find_implementations` walks trait/class implementation relations in
-   either direction.
+   `find_implementations` resolves direct (single-hop) trait/class
+   implementation relations — incoming (who implements this) or outgoing
+   (what this declares) per call; reaching transitive implementors
+   through an intermediate abstraction takes repeated calls.
 4. **Follow the flow.** `traverse_code_calls` walks CALLS edges upstream
    or downstream from a symbol; `trace_execution_flow` traces from entry
    points (API handlers, main, tests) down through the system.
@@ -48,7 +53,7 @@ definition you found may be one of three implementations, or dead code.
 | Flow | `traverse_code_calls`, `trace_execution_flow` | Call-graph traversal |
 | Fallback | `search_knowledge` (mode `code`) | Find symbols by fuzzy name |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do

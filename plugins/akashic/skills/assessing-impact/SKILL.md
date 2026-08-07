@@ -19,8 +19,8 @@ verification the change needs.
 ## Workflow
 
 1. **Single symbol → `analyze_impact`.** Weighted scoring across CALLS,
-   IMPORTS_FROM, EXPLAINS edges and execution flows for one symbol or
-   file.
+   IMPORTS_FROM, EXPLAINS, attached-notes, and execution-flow signals for
+   one symbol or file.
 2. **A diff → `analyze_change_impact`.** For the *set* of symbols a diff
    touches, always use the change-set tool. Never approximate a
    multi-symbol change by summing single-symbol runs: shared dependents
@@ -45,7 +45,7 @@ verification the change needs.
 | Change set | `analyze_change_impact` | Combined blast radius of a diff's symbols |
 | Deletion | `detect_dead_code` | Ranked dead-code candidates |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do

@@ -63,7 +63,7 @@ adding a contradicting sibling.
 | Sagas | `list_sagas` | Find the narrative thread to attach to |
 | Hygiene | `get_note_health` | Stale detection and usage stats |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do
