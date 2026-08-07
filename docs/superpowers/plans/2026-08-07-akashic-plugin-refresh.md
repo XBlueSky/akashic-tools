@@ -125,7 +125,7 @@ description: This skill should be used when a finding, decision, configuration q
 Discipline for writing to the Akashic Record knowledge base via the
 `akashic` MCP server: when to save, how to categorize, and how to retire
 outdated notes. This is not a tool-parameter reference — consult each
-tool's schema for call signatures.
+tool's own schema for call signatures.
 
 ## Core rule: search before saving
 
@@ -180,7 +180,7 @@ adding a contradicting sibling.
 | Sagas | `list_sagas` | Find the narrative thread to attach to |
 | Hygiene | `get_note_health` | Stale detection and usage stats |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do
@@ -205,7 +205,7 @@ description: This skill should be used when answering why existing code or archi
 
 Discipline for answering "why is it like this" from recorded history on
 Akashic Record, instead of guessing from code archaeology. This is not a
-tool-parameter reference — consult each tool's schema for call signatures.
+tool-parameter reference — consult each tool's own schema for call signatures.
 
 ## Core rule: recorded decisions beat inference
 
@@ -241,7 +241,7 @@ recorded decision without reading it first wastes everyone's time.
 | Lineage | `get_decision_lineage` | Full SUPERSEDES chain for one decision |
 | Narrative | `list_sagas`, `get_saga_timeline` | Chronological thread around a topic |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do
@@ -296,7 +296,7 @@ description: This skill should be used when exploring or onboarding onto a codeb
 
 Exploration order for a codebase indexed on Akashic Record, via the
 `akashic` MCP server. This is not a tool-parameter reference — consult
-each tool's schema for call signatures.
+each tool's own schema for call signatures.
 
 ## Core rule: wide to narrow
 
@@ -310,13 +310,18 @@ definition you found may be one of three implementations, or dead code.
    counts by category, module and chunk counts. In an unfamiliar repo this
    step is not optional.
 2. **Architecture questions go to the aggregate tools.** `global_query`
-   answers "how does X relate to Y" via community detection;
-   `detect_code_communities` shows how the call graph clusters into
-   modules-in-practice (which may differ from the directory layout).
+   answers broad architecture and theme questions from Leiden community
+   summaries — for a targeted two-symbol relationship, use the symbol and
+   flow tools below instead. `detect_code_communities` shows how the call
+   graph clusters into modules-in-practice (which may differ from the
+   directory layout — and symbols with no CALLS edges appear in no
+   community at all).
 3. **Navigate symbols precisely.** `goto_definition` resolves a name to
    its definition(s); `find_references` lists direct call sites;
-   `find_implementations` walks trait/class implementation relations in
-   either direction.
+   `find_implementations` resolves direct (single-hop) trait/class
+   implementation relations — incoming (who implements this) or outgoing
+   (what this declares) per call; reaching transitive implementors
+   through an intermediate abstraction takes repeated calls.
 4. **Follow the flow.** `traverse_code_calls` walks CALLS edges upstream
    or downstream from a symbol; `trace_execution_flow` traces from entry
    points (API handlers, main, tests) down through the system.
@@ -337,7 +342,7 @@ definition you found may be one of three implementations, or dead code.
 | Flow | `traverse_code_calls`, `trace_execution_flow` | Call-graph traversal |
 | Fallback | `search_knowledge` (mode `code`) | Find symbols by fuzzy name |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do
@@ -362,8 +367,8 @@ description: This skill should be used before modifying, refactoring, or deletin
 # Assessing Impact
 
 Blast-radius analysis before changing code, via the `akashic` MCP server.
-This is not a tool-parameter reference — consult each tool's schema for
-call signatures.
+This is not a tool-parameter reference — consult each tool's own schema
+for call signatures.
 
 ## Core rule: measure before you cut
 
@@ -375,8 +380,8 @@ verification the change needs.
 ## Workflow
 
 1. **Single symbol → `analyze_impact`.** Weighted scoring across CALLS,
-   IMPORTS_FROM, EXPLAINS edges and execution flows for one symbol or
-   file.
+   IMPORTS_FROM, EXPLAINS, attached-notes, and execution-flow signals for
+   one symbol or file.
 2. **A diff → `analyze_change_impact`.** For the *set* of symbols a diff
    touches, always use the change-set tool. Never approximate a
    multi-symbol change by summing single-symbol runs: shared dependents
@@ -401,7 +406,7 @@ verification the change needs.
 | Change set | `analyze_change_impact` | Combined blast radius of a diff's symbols |
 | Deletion | `detect_dead_code` | Ranked dead-code candidates |
 
-These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
+These appear to Claude Code as `mcp__plugin_akashic_akashic__<tool-name>` once the
 `akashic` MCP server connects (see `/mcp` to confirm connection).
 
 ## What not to do
