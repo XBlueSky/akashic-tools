@@ -53,3 +53,5 @@ These tools appear as `mcp__plugin_akashic_akashic__<tool-name>` once the
 - Do not treat a superseded decision as current policy.
 - Do not leave a reversed decision unrecorded — capture it via the
   `capturing-knowledge` skill.
+- For how-does-this-library-work documentation questions, use the
+  `using-akashic` skill — this skill is for recorded decision history.

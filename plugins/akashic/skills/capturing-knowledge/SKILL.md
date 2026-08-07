@@ -13,11 +13,14 @@ tool's schema for call signatures.
 ## Core rule: search before saving
 
 Before every `save_note`, run `search_knowledge` (mode `notes`) with the
-key terms of the would-be note. The platform has a dedup gate, but it only
-catches near-identical text — this skill's job is to catch *semantic*
-duplicates: an existing note that already covers the fact in different
-words. If one exists and is correct, do not save. If it exists but is
-outdated, supersede it (step 5) instead of adding a contradicting sibling.
+key terms of the would-be note. The platform's dedup gate is semantic
+(embedding similarity): it hard-blocks near-duplicates and warns on
+moderate overlap, but it cannot decide *intent* for you — skip saving,
+supersede the older note, or save anyway because the overlap is
+superficial. Searching first is how you make that call before the gate
+forces it. If an existing note already covers the fact and is correct, do
+not save. If it exists but is outdated, supersede it (step 5) instead of
+adding a contradicting sibling.
 
 ## Workflow
 
@@ -37,10 +40,15 @@ outdated, supersede it (step 5) instead of adding a contradicting sibling.
    - `DECISION` — a choice made among named alternatives, with the why.
 4. **Save.** Call `save_note` linked to the current repo and branch. State
    the fact, the why, and how to apply it. If a saga exists for the
-   current thread of work (`list_sagas`), attach the note to it.
-5. **Retire what it replaces.** If the new note supersedes an old one,
-   call `supersede_note` — never delete, and never leave two contradicting
-   notes live.
+   current thread of work, attach the note by reusing the saga's exact
+   `issue_ref`/`topic` string from `list_sagas` output — attachment is by
+   exact string match, and a mistyped string silently starts a new saga.
+5. **Retire what it replaces.** If the new note replaces an old one, pass
+   the old note's id in `save_note`'s `supersedes` field — one atomic
+   call, and the recovery path the dedup gate's WARN message itself
+   recommends. Use the standalone `supersede_note` tool to link two notes
+   that are both already saved. Never delete, and never leave two
+   contradicting notes live.
 6. **Tend the garden occasionally.** When working in a repo with many
    notes, check `get_note_health` for stale or unused notes and propose
    supersedes for the ones you can improve.
@@ -51,7 +59,7 @@ outdated, supersede it (step 5) instead of adding a contradicting sibling.
 | --- | --- | --- |
 | Search | `search_knowledge` (mode `notes`) | Find semantic duplicates before saving |
 | Save | `save_note` | Write the note (category + repo/branch link) |
-| Retire | `supersede_note` | Replace an outdated note |
+| Retire | `save_note` (`supersedes`) or `supersede_note` | Replace atomically, or link after the fact |
 | Sagas | `list_sagas` | Find the narrative thread to attach to |
 | Hygiene | `get_note_health` | Stale detection and usage stats |
 
