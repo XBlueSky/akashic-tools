@@ -19,7 +19,7 @@ Derive the platform's HTTP base URL, in this order:
 1. `$AKASHIC_URL`, if set.
 2. `$AKASHIC_MCP_URL` with a trailing `/mcp` stripped (the MCP endpoint
    lives on the same origin as the REST/docs surface).
-3. Otherwise `http://localhost:8080` (the local-pilot default).
+3. Otherwise `http://localhost:8081` (the local-pilot default).
 
 ## Step 2 — Enumerate published docs
 

@@ -40,7 +40,7 @@ instead of relying on a developer knowing to search for them.
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `AKASHIC_MCP_URL` | `http://localhost:8080/mcp` | HTTP endpoint of the Akashic Record MCP server. Set this to an internal deployment's URL once one exists; the localhost default is for local pilot/dev use. |
+| `AKASHIC_MCP_URL` | `http://localhost:8081/mcp` | HTTP endpoint of the Akashic Record MCP server. Set this to an internal deployment's URL once one exists; the localhost default is for local pilot/dev use. |
 
 No token or header needs to be configured. `.mcp.json` declares a plain
 HTTP MCP server with zero auth fields — Claude Code handles the OAuth flow

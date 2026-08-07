@@ -40,7 +40,7 @@ packages/                         TS workspace — the docs "packer" CLI/library
 
 | Variable | Used by | Default | Notes |
 | --- | --- | --- | --- |
-| `AKASHIC_MCP_URL` | `akashic` plugin's `.mcp.json` | `http://localhost:8080/mcp` | HTTP MCP endpoint for Akashic Record. OAuth is handled automatically by Claude Code — no manual token needed here. |
+| `AKASHIC_MCP_URL` | `akashic` plugin's `.mcp.json` | `http://localhost:8081/mcp` | HTTP MCP endpoint for Akashic Record. OAuth is handled automatically by Claude Code — no manual token needed here. |
 | `AKASHIC_URL` | packer `publish` / `check --remote` (also `--base-url`) | — | Base URL of the Akashic Record instance to publish docs to. |
 | `AKASHIC_DOCS_TOKEN` | packer `publish` / `check --remote` | — | Bearer token sent as `Authorization: Bearer $AKASHIC_DOCS_TOKEN` when publishing. |
 
