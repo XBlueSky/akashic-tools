@@ -4,7 +4,7 @@
     "name": "XBlueSky"
   },
   "metadata": {
-    "description": "akashic docs kit — publish & consume internal C++ library docs on the Akashic Record platform"
+    "description": "akashic docs kit — publish & consume internal C++ library docs and team knowledge (notes, decisions, code graph) on the Akashic Record platform"
   },
   "plugins": [
     {
